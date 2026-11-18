@@ -126,17 +126,21 @@ def fig_b(res, out):
     for j, ds in enumerate(['Syn5', 'Syn6']):
         data = [get(rows, ds, m) for m, _, rows in methods]
         pos = [i + (j - .5) * (w + .04) for i in range(len(methods))]
-        bp = ax.boxplot(data, positions=pos, widths=w, patch_artist=True, showfliers=True,
-                        medianprops=dict(color=INK, lw=1.6), flierprops=dict(marker='o', ms=4, mfc='none', mec=MUTED))
+        bp = ax.boxplot(data, positions=pos, widths=w, patch_artist=True, showfliers=False,
+                        medianprops=dict(color=INK, lw=1.6))
         for patch in bp['boxes']:
-            patch.set(facecolor=SYN_COLOR[ds], alpha=.85, edgecolor=INK2)
+            patch.set(facecolor=SYN_COLOR[ds], alpha=.45, edgecolor=INK2)
+        rng = np.random.default_rng(0)          # every seed as a dot (fixed horizontal jitter, no data change)
+        for x0, vals in zip(pos, data):
+            ax.scatter(x0 + rng.uniform(-w * .32, w * .32, len(vals)), vals, s=34, color=SYN_COLOR[ds],
+                       edgecolor=INK, linewidth=.8, zorder=3)
         ax.plot([], [], 's', color=SYN_COLOR[ds], label=ds)
     ax.set_xticks(range(len(methods))); ax.set_xticklabels([m[1] for m in methods])
     ax.set_ylabel('Độ chính xác nhận biến chuyển nhánh X11 (%)'); ax.set_ylim(-3, 104)
     ax.legend(loc='lower right', fontsize=11)
     titled(fig, 'Fixed nhận X11 thất thường (có seed chỉ 0%); distill ổn định hơn',
            'Box plot 10 seed (0–9), tương quan đều ρ = 0,9, đánh giá ở ρ = 0,9. Oracle mixed là giới hạn trên (dùng generator, không triển khai được). '
-           'Hộp là khoảng tứ phân vị, vạch đen là trung vị, chấm tròn là seed ngoại lai.')
+           'Hộp là khoảng tứ phân vị, vạch đen là trung vị, mỗi chấm là một seed.')
     foot(fig, 'Nguồn: dst_main (fixed, distill), corr_robust_20261111_204538 (mixed).')
     save(fig, out, 'figB_switch_box.png'); plt.close(fig); print('  đã vẽ figB')
 
