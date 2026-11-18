@@ -34,12 +34,32 @@ def comma(x, nd=1):
     return f'{x:.{nd}f}'.replace('.', ',').replace('-', '−')
 
 
+SLIDE = '--slide' in __import__('sys').argv   # slide versions: no baked-in title/source, smaller canvas (text ~1.3x larger)
+K = 1.0
+
+
+def fsz(w, h):
+    return (w * K, h * K) if SLIDE else (w, h)
+
+
+def save(fig, name):
+    if SLIDE:
+        fig.savefig(OUT / ('slide_' + name), dpi=220, bbox_inches='tight', pad_inches=0.08)
+    else:
+        fig.savefig(OUT / name, dpi=200)
+
+
 def titled(fig, title, sub):
+    if SLIDE:
+        fig.subplots_adjust(top=.93)
+        return
     fig.text(0.055, 0.955, title, fontsize=17, fontweight='bold', va='top', ha='left', color=INK)
     fig.text(0.055, 0.893, textwrap.fill(sub, 118), fontsize=11, va='top', ha='left', color=INK2, linespacing=1.35)
 
 
 def foot(fig, text):
+    if SLIDE:
+        return
     fig.text(0.055, 0.025, text, fontsize=9.5, va='bottom', ha='left', color=MUTED)
 
 
@@ -54,7 +74,7 @@ GAP = [('superconduct cao', .876, 76.8, 71.1), ('Ailerons cao', .415, 20.1, 19.3
 
 
 def fig1():
-    fig, ax = plt.subplots(figsize=(10, 5.6))
+    fig, ax = plt.subplots(figsize=fsz(10, 5.6))
     fig.subplots_adjust(left=.09, right=.96, top=.80, bottom=.16)
     x = np.array([g[1] for g in GAP])
     # Syn5 = circle, Syn6 = diamond: a second channel besides colour, and overlapping points stay visible
@@ -81,7 +101,7 @@ def fig1():
     titled(fig, 'Baseline hỏng nặng hơn khi tương quan cao, nhưng quan hệ không chặt',
            'Mỗi điểm là một bộ 11 cột đặc trưng thật; Syn5 và Syn6 cùng bộ cột. Khoảng cách lớn = selector huấn luyện trên dữ liệu thật kém xa mô hình huấn luyện độc lập.')
     foot(fig, 'Nguồn: báo cáo, Kết quả 3 và Phụ lục B. 10 seed mỗi điểm; nhãn Syn sinh trên đặc trưng thật.')
-    fig.savefig(OUT / 'fig1_gap_vs_correlation.png', dpi=200)
+    save(fig, 'fig1_gap_vs_correlation.png')
     plt.close(fig)
 
 
@@ -92,7 +112,7 @@ F1_S6 = [95.2, 91.3, 88.0, 73.2, 50.5, 30.7]
 
 
 def fig2():
-    fig, ax = plt.subplots(figsize=(10, 5.6))
+    fig, ax = plt.subplots(figsize=fsz(10, 5.6))
     fig.subplots_adjust(left=.09, right=.93, top=.80, bottom=.16)
     for col, ys, name in ((BLUE, F1_S5, 'Syn5'), (ORANGE, F1_S6, 'Syn6')):
         ax.plot(SHARE, ys, color=col, linewidth=2, marker='o', markersize=8, markeredgecolor=SURFACE,
@@ -114,7 +134,7 @@ def fig2():
     titled(fig, 'Cho selector thấy dữ liệu ít tương quan hơn có nhãn đúng thì F1 hồi phục dần',
            'Tương quan đều, cùng tổng 10.000 dòng huấn luyện; phần còn lại là dữ liệu ρ = 0 (trừ điểm 25%). Đây là oracle: nhãn sinh lại từ cơ chế thật.')
     foot(fig, 'Nguồn: báo cáo, Kết quả 1 (đáp ứng theo liều), seed 0–9. Hồi phục dần, không phải một ngưỡng đột ngột.')
-    fig.savefig(OUT / 'fig2_dose_response.png', dpi=200)
+    save(fig, 'fig2_dose_response.png')
     plt.close(fig)
 
 
@@ -128,7 +148,7 @@ TEACHER = [('superconduct cao', [.271, .206, .132, .073], BLUE, 2.4),
 
 
 def fig3():
-    fig, ax = plt.subplots(figsize=(10, 5.6))
+    fig, ax = plt.subplots(figsize=fsz(10, 5.6))
     fig.subplots_adjust(left=.09, right=.96, top=.80, bottom=.16)
     for name, ys, col, lw in TEACHER:
         ax.plot(BETAS, ys, color=col, linewidth=lw, marker='o', markersize=7, markeredgecolor=SURFACE,
@@ -147,7 +167,7 @@ def fig3():
     titled(fig, 'Tương quan càng cao, nhãn teacher càng sai đúng ở các điểm độc lập',
            'Sai số tuyệt đối trung bình của nhãn teacher trên đầu vào giả (trung bình 2 Syn, 3 seed). Đúng ở các điểm này lợi ích tiềm năng lại lớn nhất.')
     foot(fig, 'Nguồn: báo cáo, Kết quả 4. Higgs thấp (gần như không tương quan) phẳng theo β, nên không có gì để sửa.')
-    fig.savefig(OUT / 'fig3_teacher_label_error.png', dpi=200)
+    save(fig, 'fig3_teacher_label_error.png')
     plt.close(fig)
 
 
@@ -162,7 +182,7 @@ DECOMP = [('superconduct cao, Syn6', 65.7, 27.6), ('superconduct cao, Syn5', 65.
 
 
 def fig4():
-    fig, ax = plt.subplots(figsize=(10, 6.2))
+    fig, ax = plt.subplots(figsize=fsz(10, 6.2))
     fig.subplots_adjust(left=.27, right=.92, top=.74, bottom=.12)
     ax.grid(axis='y', visible=False)
     ax.grid(axis='x', visible=True)
@@ -187,7 +207,7 @@ def fig4():
     titled(fig, 'Distill chỉ lấy được một phần của trần cải thiện, và gần như không có ở Ailerons',
            'Mười ô thật có trần từ 8 điểm trở lên, cộng hai ô benchmark. Đạt được / trần: 21–59% ở phần lớn các ô, khoảng 0 ở Ailerons cao.')
     foot(fig, 'Nguồn: báo cáo, Kết quả 4. Nhãn oracle dùng gấp đôi lượng dữ liệu có nhãn, nên trần hơi lạc quan.')
-    fig.savefig(OUT / 'fig4_ceiling_vs_achieved.png', dpi=200)
+    save(fig, 'fig4_ceiling_vs_achieved.png')
     plt.close(fig)
 
 

@@ -36,6 +36,20 @@ mpl.rcParams.update({
     'axes.spines.right': False, 'axes.grid': True, 'grid.color': GRID, 'grid.linewidth': .8, 'axes.axisbelow': True,
     'xtick.major.size': 0, 'ytick.major.size': 0, 'legend.frameon': False})
 SYN_COLOR = {'Syn4': BLUE, 'Syn5': ORANGE, 'Syn6': AQUA}
+SLIDE = False   # --slide: no baked-in title/source, smaller canvas so every text and marker appears ~1.4x larger on a slide
+K = 0.72
+
+
+def sz(w, h, k=None):
+    k = K if k is None else k
+    return (w * k, h * k) if SLIDE else (w, h)
+
+
+def save(fig, out, name):
+    if SLIDE:
+        fig.savefig(out / ('slide_' + name), dpi=220, bbox_inches='tight', pad_inches=0.08)
+    else:
+        fig.savefig(out / name, dpi=130)
 
 
 def comma(x, nd=1):
@@ -43,11 +57,16 @@ def comma(x, nd=1):
 
 
 def titled(fig, title, sub, w=125):
+    if SLIDE:
+        fig.subplots_adjust(top=.91)
+        return
     fig.text(.05, .965, title, fontsize=16.5, fontweight='bold', va='top')
     fig.text(.05, .905, textwrap.fill(sub, w), fontsize=10.8, va='top', color=INK2, linespacing=1.35)
 
 
 def foot(fig, text):
+    if SLIDE:
+        return
     fig.text(.05, .02, text, fontsize=9, color=MUTED, va='bottom')
 
 
@@ -68,7 +87,7 @@ def fig_a(res, out):
     runs = {0.0: load(res, 'val_rho00'), 0.5: load(res, 'val_rho05'), 0.9: load(res, 'val_rho09')}
     if any(v is None for v in runs.values()):
         return
-    fig, axes = plt.subplots(1, 3, figsize=(14, 5.4), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=sz(14, 5.4), sharey=True)
     fig.subplots_adjust(left=.06, right=.985, top=.74, bottom=.17, wspace=.08)
     for ax, ds in zip(axes, ['Syn4', 'Syn5', 'Syn6']):
         for method, col, mk, lab in [('fixed', ORANGE, 's', 'fixed (Hide&Seek gốc)'), ('distill', BLUE, 'o', 'distill')]:
@@ -90,7 +109,7 @@ def fig_a(res, out):
            'Mỗi điểm là F1 trung bình 10 seed (100–109), thanh sai số là độ lệch chuẩn. Tương quan đều. '
            'Ở ρ = 0,9 fixed sụp (Syn5, Syn6) còn distill giữ được phần lớn; ở ρ = 0 chênh lệch gần như bằng 0, ở ρ = 0,5 nhỏ (lớn nhất là Syn5).')
     foot(fig, 'Nguồn: val_rho00, val_rho05, val_rho09 (seed 100–109).')
-    fig.savefig(out / 'figA_f1_vs_rho.png', dpi=130); plt.close(fig); print('  đã vẽ figA')
+    save(fig, out, 'figA_f1_vs_rho.png'); plt.close(fig); print('  đã vẽ figA')
 
 
 # ------------------------------------------------------------------------------------------------- B
@@ -101,7 +120,7 @@ def fig_b(res, out):
         return
     get = lambda rows, ds, m: [r['switch_acc'] * 100 for r in rows if r['dataset'] == ds and r['method'] == m and r['rho_eval'] == .9]
     methods = [('fixed', 'fixed\n(Hide&Seek gốc)', dst), ('distill', 'distill', dst), ('mixed', 'oracle mixed\n(chỉ chẩn đoán)', mixed)]
-    fig, ax = plt.subplots(figsize=(10.5, 6))
+    fig, ax = plt.subplots(figsize=sz(10.5, 6))
     fig.subplots_adjust(left=.1, right=.98, top=.76, bottom=.14)
     w = .34
     for j, ds in enumerate(['Syn5', 'Syn6']):
@@ -119,7 +138,7 @@ def fig_b(res, out):
            'Box plot 10 seed (0–9), tương quan đều ρ = 0,9, đánh giá ở ρ = 0,9. Oracle mixed là giới hạn trên (dùng generator, không triển khai được). '
            'Hộp là khoảng tứ phân vị, vạch đen là trung vị, chấm tròn là seed ngoại lai.')
     foot(fig, 'Nguồn: dst_main (fixed, distill), corr_robust_20261111_204538 (mixed).')
-    fig.savefig(out / 'figB_switch_box.png', dpi=130); plt.close(fig); print('  đã vẽ figB')
+    save(fig, out, 'figB_switch_box.png'); plt.close(fig); print('  đã vẽ figB')
 
 
 # ------------------------------------------------------------------------------------------------- C
@@ -128,7 +147,7 @@ def fig_c(res, out):
     if rows is None:
         return
     rows = [r for r in rows if 'curve' in r and r['rho_eval'] == .9]
-    fig, axes = plt.subplots(2, 2, figsize=(12, 8.2), sharex=True)
+    fig, axes = plt.subplots(2, 2, figsize=sz(12, 8.2), sharex=True)
     fig.subplots_adjust(left=.08, right=.985, top=.79, bottom=.1, hspace=.3, wspace=.2)
     for i, ds in enumerate(['Syn5', 'Syn6']):
         for j, (idx, ylab) in enumerate([(3, 'Tỉ lệ feature được chọn (mask > 0,5)'), (2, 'Mask trung bình')]):
@@ -153,7 +172,7 @@ def fig_c(res, out):
            'Trung bình 5 seed (100–104), vùng tô là ± độ lệch chuẩn; phạt sparsity tăng theo (epoch/500)². Nét đứt là mức oracle. '
            'Ở Syn5 hai đường gần nhau lúc cuối; ở Syn6 chênh lệch rõ.', 130)
     foot(fig, 'Nguồn: curve_equi (chạy với --log-curve), corr_robust_20261111_204538.')
-    fig.savefig(out / 'figC_curves.png', dpi=130); plt.close(fig); print('  đã vẽ figC')
+    save(fig, out, 'figC_curves.png'); plt.close(fig); print('  đã vẽ figC')
 
 
 # ------------------------------------------------------------------------------------------------- real-data helpers
@@ -166,6 +185,8 @@ def cells_of(rows):
 
 def cell_label(key, syn):
     name, corr = key.split('__')
+    if SLIDE:
+        return f"{name} ({'cao' if corr == 'high' else 'thấp'}) · {syn}"
     return f"{name} ({'tương quan cao' if corr == 'high' else 'tương quan thấp'}) · {syn}"
 
 
@@ -196,8 +217,8 @@ def fig_d(res, out):
         bs = sorted(st.mean(random.choices(d, k=len(d))) for _ in range(4000))
         stats.append((c, st.mean(d), bs[100], bs[3900]))
     stats.sort(key=lambda t: t[1])
-    fig, ax = plt.subplots(figsize=(11.5, 9))
-    fig.subplots_adjust(left=.36, right=.97, top=.84, bottom=.08)
+    fig, ax = plt.subplots(figsize=sz(11.5, 9, .6))
+    fig.subplots_adjust(left=.30 if SLIDE else .36, right=.97, top=.84, bottom=.08)
     for i, (c, m, lo, hi) in enumerate(stats):
         col = BLUE if lo > 0 else (ORANGE if hi < 0 else MUTED)
         ax.plot([lo, hi], [i, i], color=col, lw=2.4); ax.plot(m, i, 'o', color=col, ms=7)
@@ -212,7 +233,7 @@ def fig_d(res, out):
            'Mỗi dòng là một ô (bộ đặc trưng × cơ chế nhãn). Chấm là ΔF1 trung bình 10 seed, thanh là khoảng tin cậy bootstrap 95% theo seed. '
            'Các seed chồng lấn dòng dữ liệu nên khoảng tin cậy hơi lạc quan.', 115)
     foot(fig, f'Nguồn: {src}.')
-    fig.savefig(out / 'figD_forest.png', dpi=130); plt.close(fig); print('  đã vẽ figD')
+    save(fig, out, 'figD_forest.png'); plt.close(fig); print('  đã vẽ figD')
 
 
 # ------------------------------------------------------------------------------------------------- E
@@ -222,7 +243,7 @@ def fig_e(res, out):
         return
     by = cells_of(rows)
     cells = sorted({(k, s) for k, s, _ in by})
-    fig, ax = plt.subplots(figsize=(10.5, 6.6))
+    fig, ax = plt.subplots(figsize=sz(10.5, 6.6))
     fig.subplots_adjust(left=.1, right=.97, top=.79, bottom=.12)
     for m, col, mk, lab in [('indep', AQUA, 'D', 'indep (chọn đúng feature)'), ('distill', BLUE, 'o', 'distill')]:
         x = [st.mean(pair(by, c, m, 'acc')) for c in cells]
@@ -240,7 +261,7 @@ def fig_e(res, out):
            'Mỗi chấm là một ô trong 22 ô (bộ đặc trưng × cơ chế nhãn), trung bình 10 seed. Trục ngang là chênh lệch accuracy của mạng seek, trục dọc là chênh lệch '
            'F1 chọn feature. Mô hình chọn đúng feature (indep) chỉ hơn fixed trung bình +0,33 điểm accuracy, và ở superconduct còn thấp hơn.', 105)
     foot(fig, 'Nguồn: acc_real_x. Accuracy là của chính mạng seek trên đầu vào đã che.')
-    fig.savefig(out / 'figE_acc_vs_f1.png', dpi=130); plt.close(fig); print('  đã vẽ figE')
+    save(fig, out, 'figE_acc_vs_f1.png'); plt.close(fig); print('  đã vẽ figE')
 
 
 # ------------------------------------------------------------------------------------------------- F
@@ -259,7 +280,7 @@ def fig_f(res, out):
     series = [('distill (λ = 0,3)', BLUE, lambda c: mean(by, c, 'distill') - base[c]),
               ('fixed, λ = 0,1', ORANGE, lambda c: mean(b1, c, 'fixed') - base[c]),
               ('fixed, λ = 0,03', AQUA, lambda c: mean(b3, c, 'fixed') - base[c])]
-    fig, ax = plt.subplots(figsize=(11, 6.4))
+    fig, ax = plt.subplots(figsize=sz(11, 6.4))
     fig.subplots_adjust(left=.09, right=.98, top=.76, bottom=.17)
     w = .26
     for j, (lab, col, fn) in enumerate(series):
@@ -278,14 +299,17 @@ def fig_f(res, out):
            'Mỗi cột là ΔF1 trung bình trên nhóm ô, so với fixed λ = 0,3 (mốc của mọi bảng). λ nhỏ làm mô hình chọn gần hết feature, '
            'nên F1 giảm mạnh ở các ô đang tốt. Chỉ ở superconduct (tương quan cao) λ = 0,1 vượt distill.', 115)
     foot(fig, f'Nguồn: {src}, real_x_lam01, real_x_lam003 (10 seed, 22 ô).')
-    fig.savefig(out / 'figF_lambda.png', dpi=130); plt.close(fig); print('  đã vẽ figF')
+    save(fig, out, 'figF_lambda.png'); plt.close(fig); print('  đã vẽ figF')
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--results', type=Path, required=True)
     ap.add_argument('--out', type=Path, default=Path(__file__).resolve().parent)
+    ap.add_argument('--slide', action='store_true', help='slide versions: larger text, no title/source (slide_fig*.png)')
     a = ap.parse_args()
+    global SLIDE
+    SLIDE = a.slide
     a.out.mkdir(parents=True, exist_ok=True)
     for f in (fig_a, fig_b, fig_c, fig_d, fig_e, fig_f):
         f(a.results, a.out)
