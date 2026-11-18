@@ -190,7 +190,7 @@ def train_method(method, xtr, ytr, syn, seed, args, device, groups=None):
 def evaluate(model, pool, xva, yva, gva, seed, args, device, groups=None, group_model=False):
     vx = torch.as_tensor(xva, dtype=torch.float32, device=device)
     gen = torch.Generator(device=device)
-    aucs = []
+    aucs, accs = [], []
     for k in range(args.draws):
         gen.manual_seed(160000 + seed * args.draws + k)
         if group_model:  # same joint replacement the model was trained with
@@ -202,12 +202,13 @@ def evaluate(model, pool, xva, yva, gva, seed, args, device, groups=None, group_
             idx = torch.randint(len(pool), (len(vx), vx.shape[1]), device=device, generator=gen)
             repl = pool.gather(0, idx)
         logits, mask = model(vx, repl)
+        accs.append(float((logits.argmax(1).cpu().numpy() == np.asarray(yva)).mean()) * 100)  # accuracy of the seek net on masked input (%)
         if len(set(yva.tolist())) == 2:
             aucs.append(roc_auc_score(yva, torch.softmax(logits, 1)[:, 1].cpu().numpy()))
     binary = (mask.cpu().numpy() > .5).astype(float)
     tpr, fdr = tpr_fdr(binary, gva)
     out = dict(f1=float(f1_pct(binary, gva)), tpr=float(tpr), fdr=float(fdr), selected=float(binary.mean()),
-               auc=float(np.mean(aucs)) if aucs else float('nan'),
+               auc=float(np.mean(aucs)) if aucs else float('nan'), acc=float(np.mean(accs)),
                switch_acc=float((binary[:, SWITCH_IDX] == gva[:, SWITCH_IDX]).mean()))
     if groups is not None:  # group-level view: selected / true if ANY member is
         gp = np.stack([binary[:, c].max(1) for c in groups], 1)
@@ -223,7 +224,7 @@ def summarise(rows, meta):
     for r in rows:
         by[(r['key'], r['syn'], r['method'])].append(r)
     hdr = (f"{'dataset__corr':20} {'mc':>5} {'syn':5} {'method':14} {'n':>2} {'F1 mean±std':>13} {'worst':>6} "
-           f"{'TPR':>5} {'FDR':>5} {'sel':>5} {'switch':>6} {'AUC':>5} | dF1 vs fixed  wins | {'G':>2} {'gF1':>6} "
+           f"{'TPR':>5} {'FDR':>5} {'sel':>5} {'switch':>6} {'AUC':>5} {'ACC':>6} | dF1 vs fixed  wins | {'G':>2} {'gF1':>6} "
            f"dgF1 vs fixed  wins")
     lines, out = [hdr], []
     order = {m: i for i, m in enumerate(METHODS)}
@@ -246,12 +247,12 @@ def summarise(rows, meta):
         row = dict(key=key, syn=syn, method=m, n_seeds=len(rs), mean_abs_corr=meta[key]['mean_abs_corr'],
                    f1_mean=float(f1.mean()), f1_std=float(f1.std()), f1_worst=float(f1.min()),
                    tpr=mean('tpr'), fdr=mean('fdr'), selected=mean('selected'), switch_acc=mean('switch_acc'),
-                   auc=mean('auc'), delta_f1_vs_fixed=d, wins_vs_fixed=w, n_groups=mean('n_groups'),
+                   auc=mean('auc'), acc=mean('acc'), delta_f1_vs_fixed=d, wins_vs_fixed=w, n_groups=mean('n_groups'),
                    gf1_mean=float(gf1.mean()), gf1_worst=float(gf1.min()), delta_gf1_vs_fixed=gd, gwins_vs_fixed=gw)
         out.append(row)
         lines.append(f"{key:20} {meta[key]['mean_abs_corr']:5.2f} {syn:5} {m:14} {len(rs):>2} "
                      f"{f1.mean():6.2f}±{f1.std():5.2f} {f1.min():6.2f} {row['tpr']:5.1f} {row['fdr']:5.1f} "
-                     f"{row['selected']:5.3f} {row['switch_acc']:6.3f} {row['auc']:5.3f} | {extra:14s} | "
+                     f"{row['selected']:5.3f} {row['switch_acc']:6.3f} {row['auc']:5.3f} {row['acc']:6.2f} | {extra:14s} | "
                      f"{row['n_groups']:2.0f} {gf1.mean():6.2f} {gextra}")
     return out, '\n'.join(lines)
 

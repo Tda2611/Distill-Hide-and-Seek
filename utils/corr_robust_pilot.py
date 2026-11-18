@@ -237,6 +237,7 @@ def train_one(method, dataset, seed, ds_i, args, device):
     if device.type == 'cuda':
         torch.cuda.synchronize()
     t0 = time.perf_counter()
+    curve, n_real = [], sizes[0]
     for epoch in range(args.epochs):
         gen.manual_seed(seed * 100003 + epoch)
         # perturb inside each rho-domain so replacement keeps that domain's marginals
@@ -252,6 +253,10 @@ def train_one(method, dataset, seed, ds_i, args, device):
         if not torch.isfinite(loss):
             raise RuntimeError('non-finite loss')
         loss.backward(); opt.step()
+        if args.log_curve and (epoch % 10 == 0 or epoch == args.epochs - 1):  # diagnostics only, no RNG use
+            curve.append([epoch, float(ce), float(mask[:n_real].mean()), float((mask[:n_real] > .5).float().mean())])
+    if args.log_curve:
+        info['curve'] = curve  # rows: [epoch, cross-entropy, mean mask, share of mask>0.5] on the real training rows
     if device.type == 'cuda':
         torch.cuda.synchronize()
     return model.eval(), scaler, pool, time.perf_counter() - t0, info
@@ -264,16 +269,17 @@ def evaluate(model, scaler, tx, dataset, seed, ds_i, rho_eval, eval_i, args, dev
     vx = torch.as_tensor(scaler.transform(x), dtype=torch.float32, device=device)
     yv = y.argmax(1)
     gen = torch.Generator(device=device)
-    aucs = []
+    aucs, accs = [], []
     for k in range(args.draws):
         gen.manual_seed(160000 + seed * args.draws + k + 7919 * eval_i)
         idx = torch.randint(len(tx), (len(vx), vx.shape[1]), device=device, generator=gen)
         logits, mask = model(vx, tx.gather(0, idx))
         aucs.append(roc_auc_score(yv, torch.softmax(logits, 1)[:, 1].cpu().numpy()))
+        accs.append(float((logits.argmax(1).cpu().numpy() == yv).mean()) * 100)  # accuracy of the seek net on masked input (%)
     binary = (mask.cpu().numpy() > .5).astype(float)
     tpr, fdr = tpr_fdr(binary, truth)
     return dict(f1=float(f1_pct(binary, truth)), tpr=float(tpr), fdr=float(fdr),
-                selected=float(binary.mean()), auc=float(np.mean(aucs)),
+                selected=float(binary.mean()), auc=float(np.mean(aucs)), acc=float(np.mean(accs)),
                 switch_acc=float((binary[:, SWITCH_IDX] == truth[:, SWITCH_IDX]).mean()))
 
 
@@ -284,7 +290,7 @@ def summarise(rows, args):
         by[(r['dataset'], r['rho_eval'], r['method'])].append(r)
     summary, lines = [], []
     hdr = f"{'dataset':7} {'rho_eval':8} {'method':6} {'n':>3} {'F1 mean±std':>14} {'worst':>6} " \
-          f"{'TPR':>6} {'FDR':>6} {'sel':>6} {'switch':>6} {'AUC':>6} | vs fixed: dF1  wins"
+          f"{'TPR':>6} {'FDR':>6} {'sel':>6} {'switch':>6} {'AUC':>6} {'ACC':>6} | vs fixed: dF1  wins"
     lines.append(hdr)
     for (ds, re_, m), rs in sorted(by.items()):
         rs = sorted(rs, key=lambda r: r['seed'])
@@ -302,11 +308,11 @@ def summarise(rows, args):
                    tpr=float(np.mean([r['tpr'] for r in rs])), fdr=float(np.mean([r['fdr'] for r in rs])),
                    selected=float(np.mean([r['selected'] for r in rs])),
                    switch_acc=float(np.mean([r['switch_acc'] for r in rs])),
-                   auc=float(np.mean([r['auc'] for r in rs])), delta_f1_vs_fixed=d_f1, wins_vs_fixed=wins)
+                   auc=float(np.mean([r['auc'] for r in rs])), acc=float(np.mean([r['acc'] for r in rs])), delta_f1_vs_fixed=d_f1, wins_vs_fixed=wins)
         summary.append(row)
         lines.append(f"{ds:7} {re_:<8} {m:6} {len(rs):>3} {f1.mean():7.2f}±{f1.std():5.2f} {f1.min():6.2f} "
                      f"{row['tpr']:6.1f} {row['fdr']:6.1f} {row['selected']:6.3f} {row['switch_acc']:6.3f} "
-                     f"{row['auc']:6.3f} | {extra}")
+                     f"{row['auc']:6.3f} {row['acc']:6.2f} | {extra}")
     return summary, '\n'.join(lines)
 
 
@@ -318,6 +324,7 @@ def main():
     p.add_argument('--methods', nargs='+', default=['fixed', 'rho0', 'rho0_small', 'mixed'],
                    choices=['fixed', 'rho0', 'rho0_small', 'mixed', 'reweight', 'distill',
                             'wh_sel', 'wh_pred', 'wh_both'])
+    p.add_argument('--log-curve', action='store_true', help='record per-10-epoch training curves in metrics.jsonl')
     p.add_argument('--whiten-eps', type=float, default=1e-3,
                    help='ridge added to the eigenvalues before whitening (wh_* methods)')
     p.add_argument('--distill-betas', nargs='+', type=float, default=[0., .33, .66],

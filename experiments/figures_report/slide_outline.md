@@ -23,6 +23,21 @@ Hide&Seek hỏng ở tương quan cao, ngay trong bài gốc → các sửa nhan
 | 11 | Quy trình có đáng tin không? | Mọi thử nghiệm đặt tiêu chí trước và kiểm tra trên bộ giữ lại; kết quả âm được báo cáo | ep1000: bộ phát triển +8,0, bộ giữ lại −2,8 (3/18 ô); group masking: F1 feature âm 17/22 ô; whitening: wh_sel +1,0 / +0,1, wh_pred −6,5 / −1,2, wh_both −8,5 / −9,9 | real_x_ep1000, real_x_group, wh_equi | bảng |
 | 12 | Kết luận | Chẩn đoán vững; distill là biện pháp có điều kiện; chưa phải phương pháp tổng quát | Trung bình distill +2,6 trên 22 ô, 71% từ superconduct cao; hướng tiếp theo: teacher có prior cấu trúc, dữ liệu thật có nhãn thật | tất cả | **fig5** |
 
+## Sơ đồ bằng chứng cần tạo (chạy `make_evidence_figures.py`)
+
+Tất cả vẽ từ số liệu thô, chú thích tiếng Việt, tên dữ liệu giữ tiếng Anh. Lệnh: `python make_evidence_figures.py --results <thư mục results_raw>`.
+
+| Hình | Chứng minh điều gì | Slide | Dữ liệu cần |
+|---|---|---|---|
+| figA_f1_vs_rho | F1 theo ρ (kiểu hình bài gốc): distill giúp ở ρ = 0,9, ở ρ thấp chênh nhỏ | 6 | val_rho00/05/09 (đã có) |
+| figB_switch_box | Box plot switch accuracy (kiểu hình bài gốc): fixed thất thường, distill ổn định | 4, 5 | dst_main, corr_robust_…204538 (đã có) |
+| figC_curves | Đường cong huấn luyện: fixed bị ép chọn quá ít khi λ tăng | 4 | **cần chạy thêm** curve_equi trên máy ảo |
+| figD_forest | ΔF1 từng ô kèm khoảng tin cậy: lợi ở đâu, hại ở đâu | 7, 10 | real_x_v2 (đã có) |
+| figE_acc_vs_f1 | Accuracy không phát hiện lỗi chọn feature | 9 | **cần tải** acc_real_x |
+| figF_lambda | Giảm λ không thay được distill | 10 | **cần tải** real_x_lam01, real_x_lam003 |
+
+Cùng fig1 đến fig5 (vẽ bằng `make_figures.py`, `make_evidence_map.py`) tạo thành bộ hình đầy đủ.
+
 ## Cách nói ba chỗ khó
 - **"Lỗ hổng" (slide 1):** nói rõ lỗ hổng là *của bài gốc ở ρ = 0,9*, không phải của dữ liệu hay cài đặt riêng.
 - **"Vì sao hướng này" (slide 5):** lý do chọn không phải "thử cái mới", mà là oracle đã chứng minh tín hiệu huấn luyện là nguyên nhân; distill là cách thay oracle bằng thứ triển khai được.
