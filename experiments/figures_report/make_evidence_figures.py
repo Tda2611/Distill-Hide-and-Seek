@@ -129,7 +129,7 @@ def fig_c(res, out):
         return
     rows = [r for r in rows if 'curve' in r and r['rho_eval'] == .9]
     fig, axes = plt.subplots(2, 2, figsize=(12, 8.2), sharex=True)
-    fig.subplots_adjust(left=.08, right=.985, top=.82, bottom=.1, hspace=.3, wspace=.2)
+    fig.subplots_adjust(left=.08, right=.985, top=.79, bottom=.1, hspace=.3, wspace=.2)
     for i, ds in enumerate(['Syn5', 'Syn6']):
         for j, (idx, ylab) in enumerate([(3, 'Tỉ lệ feature được chọn (mask > 0,5)'), (2, 'Mask trung bình')]):
             ax = axes[i, j]
@@ -142,16 +142,16 @@ def fig_c(res, out):
                 ax.fill_between(ep, y.mean(0) - y.std(0), y.mean(0) + y.std(0), color=col, alpha=.18, lw=0)
             orc = [r['selected'] for r in (load(res, 'corr_robust_20261111_204538') or []) if r['dataset'] == ds and r['method'] == 'mixed' and r['rho_eval'] == .9]
             if idx == 3 and orc:
-                ax.axhline(st.mean(orc), color=MUTED, ls='--', lw=1.2); ax.text(5, st.mean(orc) + .015, 'mức của oracle', fontsize=9.5, color=MUTED)
+                ax.axhline(st.mean(orc), color=MUTED, ls='--', lw=1.2); ax.text(498, st.mean(orc) + .02, 'mức của oracle', fontsize=9.5, color=MUTED, ha='right')
             ax.set_title(ds, fontsize=11.5, loc='left')
             ax.set_ylim(0, 1.02 if idx == 3 else 1.0)
             ax.set_ylabel(ylab, fontsize=10.5)
             if i == 1:
                 ax.set_xlabel('epoch')
     axes[0, 0].legend(loc='upper right', fontsize=11)
-    titled(fig, 'Fixed bị ép chọn quá ít khi hệ số phạt λ tăng; distill giữ được nhiều feature hơn',
-           'Đường là trung bình các seed, vùng tô là ± độ lệch chuẩn, tính trên các dòng huấn luyện thật. Hệ số phạt sparsity tăng theo (epoch/500)². '
-           'Đường nét đứt là tỉ lệ chọn của oracle sau huấn luyện (tham chiếu).', 120)
+    titled(fig, 'Khi λ tăng cả hai chọn ít dần; distill giảm chậm hơn nhưng cuối vẫn dưới mức oracle',
+           'Trung bình 5 seed (100–104), vùng tô là ± độ lệch chuẩn; phạt sparsity tăng theo (epoch/500)². Nét đứt là mức oracle. '
+           'Ở Syn5 hai đường gần nhau lúc cuối; ở Syn6 chênh lệch rõ.', 130)
     foot(fig, 'Nguồn: curve_equi (chạy với --log-curve), corr_robust_20261111_204538.')
     fig.savefig(out / 'figC_curves.png', dpi=130); plt.close(fig); print('  đã vẽ figC')
 
@@ -229,16 +229,16 @@ def fig_e(res, out):
         y = [st.mean(pair(by, c, m, 'f1')) for c in cells]
         ax.scatter(x, y, color=col, marker=mk, s=46, alpha=.9, label=lab, edgecolor='white', linewidth=.6)
     ax.axvline(0, color=INK2, lw=1); ax.axhline(0, color=INK2, lw=1)
-    ax.set_xlim(-3, 3)
+    ax.set_xlim(-2, 2)
     ax.set_xlabel('Δ accuracy so với fixed (điểm %)'); ax.set_ylabel('Δ F1 chọn feature so với fixed (điểm)')
     ax.legend(loc='upper left', fontsize=11)
     sc = [c for c in cells if c[0] == 'superconduct__high']
     for c in sc:
         ax.annotate(f'superconduct (cao) · {c[1]}', (st.mean(pair(by, c, 'indep', 'acc')), st.mean(pair(by, c, 'indep', 'f1'))),
                     textcoords='offset points', xytext=(14, 0), va='center', fontsize=9.5, color=INK2)
-    titled(fig, 'Accuracy không phát hiện được lỗi chọn feature: ΔF1 rất lớn nhưng Δ accuracy gần 0',
+    titled(fig, 'Accuracy gần như không đổi dù F1 chọn feature chênh tới 77 điểm',
            'Mỗi chấm là một ô trong 22 ô (bộ đặc trưng × cơ chế nhãn), trung bình 10 seed. Trục ngang là chênh lệch accuracy của mạng seek, trục dọc là chênh lệch '
-           'F1 chọn feature. Mô hình chọn đúng feature (indep) không có accuracy cao hơn mô hình chọn sai.', 105)
+           'F1 chọn feature. Mô hình chọn đúng feature (indep) chỉ hơn fixed trung bình +0,33 điểm accuracy, và ở superconduct còn thấp hơn.', 105)
     foot(fig, 'Nguồn: acc_real_x. Accuracy là của chính mạng seek trên đầu vào đã che.')
     fig.savefig(out / 'figE_acc_vs_f1.png', dpi=130); plt.close(fig); print('  đã vẽ figE')
 

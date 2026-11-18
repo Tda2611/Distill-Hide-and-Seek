@@ -31,10 +31,10 @@ Tất cả vẽ từ số liệu thô, chú thích tiếng Việt, tên dữ li�
 |---|---|---|---|
 | figA_f1_vs_rho | F1 theo ρ (kiểu hình bài gốc): distill giúp ở ρ = 0,9, ở ρ thấp chênh nhỏ | 6 | val_rho00/05/09 (đã có) |
 | figB_switch_box | Box plot switch accuracy (kiểu hình bài gốc): fixed thất thường, distill ổn định | 4, 5 | dst_main, corr_robust_…204538 (đã có) |
-| figC_curves | Đường cong huấn luyện: fixed bị ép chọn quá ít khi λ tăng | 4 | **cần chạy thêm** curve_equi trên máy ảo |
+| figC_curves | Đường cong huấn luyện: fixed bị ép chọn quá ít khi λ tăng | 4 | curve_equi (đã chạy, 5 seed) |
 | figD_forest | ΔF1 từng ô kèm khoảng tin cậy: lợi ở đâu, hại ở đâu | 7, 10 | real_x_v2 (đã có) |
-| figE_acc_vs_f1 | Accuracy không phát hiện lỗi chọn feature | 9 | **cần tải** acc_real_x |
-| figF_lambda | Giảm λ không thay được distill | 10 | **cần tải** real_x_lam01, real_x_lam003 |
+| figE_acc_vs_f1 | Accuracy không phát hiện lỗi chọn feature | 9 | acc_real_x (đã có) |
+| figF_lambda | Giảm λ không thay được distill | 10 | real_x_lam01, real_x_lam003 (đã có) |
 
 Cùng fig1 đến fig5 (vẽ bằng `make_figures.py`, `make_evidence_map.py`) tạo thành bộ hình đầy đủ.
 
