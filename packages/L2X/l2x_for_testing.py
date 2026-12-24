@@ -10,13 +10,11 @@ import sys
 import argparse
 import os
 import time
-from keras.callbacks import ModelCheckpoint    
-from keras.layers import Dense, Input, Flatten, Add, Multiply, Lambda
-from keras.layers.normalization import BatchNormalization
+from keras.callbacks import ModelCheckpoint
+from keras.layers import Dense, Input, Flatten, Add, Multiply, Lambda, BatchNormalization
 from keras.models import Model, Sequential
 from keras import regularizers
-from keras import backend as K
-from keras.engine.topology import Layer 
+from keras.layers import Layer
 
 import json
 import random
@@ -24,7 +22,7 @@ from keras import optimizers
 
 BATCH_SIZE = 1000
 np.random.seed(0)
-tf.set_random_seed(0)
+tf.random.set_seed(0)
 random.seed(0)
 # The number of key features for each data set.
 ks = {'orange_skin': 4, 'XOR': 2, 'nonlinear_additive': 4, 'switch': 5}
@@ -71,26 +69,33 @@ class Sample_Concrete(Layer):
 		self.k = k
 		super(Sample_Concrete, self).__init__(**kwargs)
 
-	def call(self, logits):   
+	def call(self, logits, training=None):
 		# logits: [BATCH_SIZE, d]
-		logits_ = K.expand_dims(logits, -2)# [BATCH_SIZE, 1, d]
+		logits_ = tf.expand_dims(logits, -2)# [BATCH_SIZE, 1, d]
 
 		batch_size = tf.shape(logits_)[0]
 		d = tf.shape(logits_)[2]
-		uniform = tf.random_uniform(shape =(batch_size, self.k, d), 
+		uniform = tf.random.uniform(shape =(batch_size, self.k, d),
 			minval = np.finfo(tf.float32.as_numpy_dtype).tiny,
 			maxval = 1.0)
 
-		gumbel = - K.log(-K.log(uniform))
+		gumbel = -tf.math.log(-tf.math.log(uniform))
 		noisy_logits = (gumbel + logits_)/self.tau0
-		samples = K.softmax(noisy_logits)
-		samples = K.max(samples, axis = 1) 
+		samples = tf.reduce_max(tf.nn.softmax(noisy_logits), axis=1)
 
 		# Explanation Stage output.
-		threshold = tf.expand_dims(tf.nn.top_k(logits, self.k, sorted = True)[0][:,-1], -1)
+		threshold = tf.expand_dims(tf.math.top_k(logits, self.k, sorted=True)[0][:,-1], -1)
 		discrete_logits = tf.cast(tf.greater_equal(logits,threshold),tf.float32)
-		
-		return K.in_train_phase(samples, discrete_logits) #gives samples in training and discrete logits in inference
+
+		if training is None:
+			return discrete_logits
+		if isinstance(training, bool):
+			return samples if training else discrete_logits
+		return tf.cond(
+			tf.cast(training, tf.bool),
+			lambda: samples,
+			lambda: discrete_logits,
+		)
 
 	def compute_output_shape(self, input_shape):
 		return input_shape 
@@ -127,9 +132,9 @@ def L2X(datatype,
 	# P(S|X)
 	model_input = Input(shape=(input_shape,), dtype='float32') 
 
-	net = Dense(100, activation=activation, name = 's/dense1',
+	net = Dense(100, activation=activation, name = 's_dense1',
 		kernel_regularizer=regularizers.l2(1e-3))(model_input)
-	net = Dense(100, activation=activation, name = 's/dense2',
+	net = Dense(100, activation=activation, name = 's_dense2',
 		kernel_regularizer=regularizers.l2(1e-3))(net) 
 
 	# A tensor of shape, [batch_size, max_sents, 100]
@@ -154,27 +159,38 @@ def L2X(datatype,
 	model = Model(model_input, preds)
 
 	if train:
-		adam = optimizers.Adam(lr = 1e-3)
+		adam = optimizers.Adam(learning_rate=1e-3)
 		compile_loss = 'binary_crossentropy' if task == 'multilabel' else 'categorical_crossentropy'
 		model.compile(loss=compile_loss,
 					  optimizer=adam,
 					  metrics=['acc'])
-		filepath="{}/models/{}/L2X.hdf5".format(parent_dir, datatype)
-		checkpoint = ModelCheckpoint(filepath, monitor='val_acc', 
-			verbose=1, save_best_only=True, mode='max')
-		callbacks_list = [checkpoint]
 
-		model.fit(x_train, y_train, validation_data=None,callbacks = callbacks_list, epochs=1, batch_size=BATCH_SIZE)
+		checkpoint_dir = os.path.join(parent_dir, 'models', datatype)
+		os.makedirs(checkpoint_dir, exist_ok=True)
+		filepath = os.path.join(checkpoint_dir, 'L2X.weights.h5')
+		checkpoint = ModelCheckpoint(
+			filepath,
+			monitor='loss',
+			verbose=1,
+			save_best_only=True,
+			save_weights_only=True,
+			mode='min',
+		)
+		model.fit(
+			x_train,
+			y_train,
+			validation_data=None,
+			callbacks=[checkpoint],
+			epochs=1,
+			batch_size=BATCH_SIZE,
+		)
 		st2 = time.time() 
 	else:
-		model.load_weights("{}/models/{}/L2X.hdf5".format(parent_dir, datatype), 
-			by_name=True) 
+		filepath = os.path.join(parent_dir, 'models', datatype, 'L2X.weights.h5')
+		model.load_weights(filepath)
 
 	# for binary mask (standard l2x)
 	pred_model = Model(model_input, samples)
-	pred_model.compile(loss=None,
-				  optimizer='rmsprop',
-				  metrics=[None])
 	binary_mask = pred_model.predict(x_val, verbose = 1, batch_size = BATCH_SIZE) #binary
 	
 	# # for the continuous masks (added - not tested)

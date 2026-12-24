@@ -16,3 +16,6 @@ Environments:
 - l2x is run using the 'l2x2018' environment, env_l2x2018.yml, python 3.6
 - xgboost (and associated shap) is run using the 'xgboost' environment, env_xgboost.yml, python 3.9
 
+The `env_l2x2018.yml` file records the original L2X reference environment. The
+repository's `packages/L2X/l2x_for_testing.py` has been adapted to current
+TensorFlow/Keras APIs; validate it in the target environment before a full run.

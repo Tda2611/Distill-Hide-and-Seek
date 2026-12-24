@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1080pt" height="489.6pt" viewBox="0 0 1080 489.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-21T22:11:06.770235</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 489.6 
+L 1080 489.6 
+L 1080 0 
+L 0 0 
+z
+" style="fill: #fcfcfb"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 81 391.68 
+L 502.293103 391.68 
+L 502.293103 97.92 
+L 81 97.92 
+z
+" style="fill: #fcfcfb"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 236.213249 378.327273 
+L 141.796826 378.327273 
+L 141.796826 351.429693 
+L 236.213249 351.429693 
+z
+" clip-path="url(#p859be3d573)" style="fill: #d85f62"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 236.213249 330.29588 
+L 125.464044 330.29588 
+L 125.464044 303.3983 
+L 236.213249 303.3983 
+z
+" clip-path="url(#p859be3d573)" style="fill: #d85f62"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 236.213249 282.264487 
+L 240.980284 282.264487 
+L 240.980284 255.366906 
+L 236.213249 255.366906 
+z
+" clip-path="url(#p859be3d573)" style="fill: #1b9e8e"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 236.213249 234.233094 
+L 203.763721 234.233094 
+L 203.763721 207.335513 
+L 236.213249 207.335513 
+z
+" clip-path="url(#p859be3d573)" style="fill: #d85f62"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 236.213249 186.2017 
+L 292.948617 186.2017 
+L 292.948617 159.30412 
+L 236.213249 159.30412 
+z
+" clip-path="url(#p859be3d573)" style="fill: #1b9e8e"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 236.213249 138.170307 
+L 365.644222 138.170307 
+L 365.644222 111.272727 
+L 236.213249 111.272727 
+z
+" clip-path="url(#p859be3d573)" style="fill: #1b9e8e"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: middle; fill: #72818a" x="125.346642" y="402.460273" transform="rotate(-0 125.346642 402.460273)">−20</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: middle; fill: #72818a" x="236.213249" y="402.460273" transform="rotate(-0 236.213249 402.460273)">0</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: middle; fill: #72818a" x="347.079855" y="402.460273" transform="rotate(-0 347.079855 402.460273)">+20</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: middle; fill: #72818a" x="457.946461" y="402.460273" transform="rotate(-0 457.946461 402.460273)">+40</text>
+     </g>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: middle; fill: #536571" x="291.646552" y="425.835703" transform="rotate(-0 291.646552 425.835703)">Chênh lệch F1 (điểm phần trăm)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5"/>
+     <g id="text_6">
+      <text style="font-size: 13px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #172e3c" x="77.5" y="369.61066" transform="rotate(-0 77.5 369.61066)">Syn1</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6"/>
+     <g id="text_7">
+      <text style="font-size: 13px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #172e3c" x="77.5" y="321.579267" transform="rotate(-0 77.5 321.579267)">Syn2</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7"/>
+     <g id="text_8">
+      <text style="font-size: 13px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #172e3c" x="77.5" y="273.547874" transform="rotate(-0 77.5 273.547874)">Syn3</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_8"/>
+     <g id="text_9">
+      <text style="font-size: 13px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #172e3c" x="77.5" y="225.516481" transform="rotate(-0 77.5 225.516481)">Syn4</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_9"/>
+     <g id="text_10">
+      <text style="font-size: 13px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #172e3c" x="77.5" y="177.485088" transform="rotate(-0 77.5 177.485088)">Syn5</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_10"/>
+     <g id="text_11">
+      <text style="font-size: 13px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #172e3c" x="77.5" y="129.453695" transform="rotate(-0 77.5 129.453695)">Syn6</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_11">
+    <path d="M 236.213249 391.68 
+L 236.213249 97.92 
+" clip-path="url(#p859be3d573)" style="fill: none; stroke: #a9b8bd; stroke-linecap: square"/>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #d85f62" x="136.253496" y="367.725162" transform="rotate(-0 136.253496 367.725162)">−17,03</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #536571" x="496.749773" y="367.725162" transform="rotate(-0 496.749773 367.725162)">1/10</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #d85f62" x="119.920713" y="319.693769" transform="rotate(-0 119.920713 319.693769)">−19,98</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #536571" x="496.749773" y="319.693769" transform="rotate(-0 496.749773 319.693769)">0/10</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: start; fill: #1b9e8e" x="246.523614" y="271.662376" transform="rotate(-0 246.523614 271.662376)">+0,86</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #536571" x="496.749773" y="271.662376" transform="rotate(-0 496.749773 271.662376)">4/10</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #d85f62" x="198.220391" y="223.630983" transform="rotate(-0 198.220391 223.630983)">−5,85</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #536571" x="496.749773" y="223.630983" transform="rotate(-0 496.749773 223.630983)">1/10</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: start; fill: #1b9e8e" x="298.491947" y="175.59959" transform="rotate(-0 298.491947 175.59959)">+10,23</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #536571" x="496.749773" y="175.59959" transform="rotate(-0 496.749773 175.59959)">9/10</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: start; fill: #1b9e8e" x="371.187552" y="127.568197" transform="rotate(-0 371.187552 127.568197)">+23,35</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #536571" x="496.749773" y="127.568197" transform="rotate(-0 496.749773 127.568197)">10/10</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 10px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #71838c" x="496.749773" y="395.618574" transform="rotate(-0 496.749773 395.618574)">Số seed thắng</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: start; fill: #172e3c" x="81" y="82.92" transform="rotate(-0 81 82.92)">λmax = 0,1</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_9">
+    <path d="M 637.106897 391.68 
+L 1058.4 391.68 
+L 1058.4 97.92 
+L 637.106897 97.92 
+z
+" style="fill: #fcfcfb"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 792.320145 378.327273 
+L 766.379946 378.327273 
+L 766.379946 351.429693 
+L 792.320145 351.429693 
+z
+" clip-path="url(#p535801b232)" style="fill: #d85f62"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 792.320145 330.29588 
+L 727.739429 330.29588 
+L 727.739429 303.3983 
+L 792.320145 303.3983 
+z
+" clip-path="url(#p535801b232)" style="fill: #d85f62"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 792.320145 282.264487 
+L 886.246123 282.264487 
+L 886.246123 255.366906 
+L 792.320145 255.366906 
+z
+" clip-path="url(#p535801b232)" style="fill: #1b9e8e"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 792.320145 234.233094 
+L 795.26705 234.233094 
+L 795.26705 207.335513 
+L 792.320145 207.335513 
+z
+" clip-path="url(#p535801b232)" style="fill: #1b9e8e"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 792.320145 186.2017 
+L 906.330761 186.2017 
+L 906.330761 159.30412 
+L 792.320145 159.30412 
+z
+" clip-path="url(#p535801b232)" style="fill: #1b9e8e"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 792.320145 138.170307 
+L 976.251797 138.170307 
+L 976.251797 111.272727 
+L 792.320145 111.272727 
+z
+" clip-path="url(#p535801b232)" style="fill: #1b9e8e"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_5">
+     <g id="line2d_12"/>
+     <g id="text_26">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: middle; fill: #72818a" x="681.453539" y="402.460273" transform="rotate(-0 681.453539 402.460273)">−20</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_13"/>
+     <g id="text_27">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: middle; fill: #72818a" x="792.320145" y="402.460273" transform="rotate(-0 792.320145 402.460273)">0</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_14"/>
+     <g id="text_28">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: middle; fill: #72818a" x="903.186751" y="402.460273" transform="rotate(-0 903.186751 402.460273)">+20</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_15"/>
+     <g id="text_29">
+      <text style="font-size: 10px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: middle; fill: #72818a" x="1014.053358" y="402.460273" transform="rotate(-0 1014.053358 402.460273)">+40</text>
+     </g>
+    </g>
+    <g id="text_30">
+     <text style="font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: middle; fill: #536571" x="847.753448" y="425.835703" transform="rotate(-0 847.753448 425.835703)">Chênh lệch F1 (điểm phần trăm)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_7">
+     <g id="line2d_16"/>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_17"/>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_18"/>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_19"/>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_20"/>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_21"/>
+    </g>
+   </g>
+   <g id="line2d_22">
+    <path d="M 792.320145 391.68 
+L 792.320145 97.92 
+" clip-path="url(#p535801b232)" style="fill: none; stroke: #a9b8bd; stroke-linecap: square"/>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #d85f62" x="760.836616" y="367.725162" transform="rotate(-0 760.836616 367.725162)">−4,68</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #536571" x="1052.85667" y="367.725162" transform="rotate(-0 1052.85667 367.725162)">5/10</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #d85f62" x="722.196099" y="319.693769" transform="rotate(-0 722.196099 319.693769)">−11,65</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #536571" x="1052.85667" y="319.693769" transform="rotate(-0 1052.85667 319.693769)">0/10</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: start; fill: #1b9e8e" x="891.789453" y="271.662376" transform="rotate(-0 891.789453 271.662376)">+16,94</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #536571" x="1052.85667" y="271.662376" transform="rotate(-0 1052.85667 271.662376)">10/10</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: start; fill: #1b9e8e" x="800.810381" y="223.630983" transform="rotate(-0 800.810381 223.630983)">+0,53</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #536571" x="1052.85667" y="223.630983" transform="rotate(-0 1052.85667 223.630983)">5/10</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: start; fill: #1b9e8e" x="911.874091" y="175.59959" transform="rotate(-0 911.874091 175.59959)">+20,57</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #536571" x="1052.85667" y="175.59959" transform="rotate(-0 1052.85667 175.59959)">10/10</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: start; fill: #1b9e8e" x="981.795127" y="127.568197" transform="rotate(-0 981.795127 127.568197)">+33,18</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 11px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #536571" x="1052.85667" y="127.568197" transform="rotate(-0 1052.85667 127.568197)">9/10</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 10px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: end; fill: #71838c" x="1052.85667" y="395.618574" transform="rotate(-0 1052.85667 395.618574)">Số seed thắng</text>
+   </g>
+   <g id="text_44">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: start; fill: #172e3c" x="637.106897" y="82.92" transform="rotate(-0 637.106897 82.92)">λmax = 0,3</text>
+   </g>
+  </g>
+  <g id="text_45">
+   <text style="font-weight: 700; font-size: 22px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: start; fill: #172e3c" x="81" y="29.376" transform="rotate(-0 81 29.376)">Distill thay đổi F1 khác nhau theo bộ dữ liệu</text>
+  </g>
+  <g id="text_46">
+   <text style="font-size: 14px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: start; fill: #52514e" x="81" y="53.856" transform="rotate(-0 81 53.856)">Chênh lệch F1 chọn đặc trưng: Distill trừ Fixed</text>
+  </g>
+  <g id="text_47">
+   <text style="font-size: 12px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: start; fill: #d85f62" x="81" y="445.536" transform="rotate(-0 81 445.536)">■  Giảm F1</text>
+  </g>
+  <g id="text_48">
+   <text style="font-size: 12px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: start; fill: #1b9e8e" x="194.4" y="445.536" transform="rotate(-0 194.4 445.536)">■  Tăng F1</text>
+  </g>
+  <g id="text_49">
+   <text style="font-size: 10px; font-family: 'Segoe UI', 'DejaVu Sans'; text-anchor: start; fill: #71838c" x="81" y="467.568" transform="rotate(-0 81 467.568)">Validation · ρ = 0,9 · 10 seed (200–209) · ghép cặp theo seed trong cùng pipeline</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p859be3d573">
+   <rect x="81" y="97.92" width="421.293103" height="293.76"/>
+  </clipPath>
+  <clipPath id="p535801b232">
+   <rect x="637.106897" y="97.92" width="421.293103" height="293.76"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -910,7 +910,7 @@ def run_feature_selection_model(data_type='experiment', #if synthetic, should be
     
     elif model_type == 'l2x':
 
-        #note - this requires env 'l2x2018'
+        # L2X implementation supports the active Keras runtime.
         from L2X.l2x_for_testing import L2X
         PARENT_DIR_L2X = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'l2x_models') #saves the models
 
