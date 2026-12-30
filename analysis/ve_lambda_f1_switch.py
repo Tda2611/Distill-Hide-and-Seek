@@ -6,10 +6,10 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-root=Path(__file__).resolve().parents[2]
-out=Path(__file__).resolve().parent
+root=Path(__file__).resolve().parents[1]
+out=Path(__file__).resolve().parents[1]/'figures'
 plt.rcParams.update({'font.family':['Segoe UI','DejaVu Sans'],'svg.fonttype':'none'})
-with tarfile.open(root/'experiments/lambda_full_results.tar.gz') as t:
+with tarfile.open(root/'results/archives/lambda_full_results.tar.gz') as t:
     for lam in ('0.1','0.3'):
         path=f'experiments/lambda_full_20261121_183023_lam{lam}/metrics.jsonl'
         rows=[json.loads(line) for line in t.extractfile(path) if line.strip()]

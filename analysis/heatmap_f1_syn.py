@@ -19,6 +19,6 @@ for i in range(5):
         ax.text(j,i,f'{data[i,j]:.1f}',ha='center',va='center',fontsize=18,weight='bold',color='white' if data[i,j]>=60 else '#143047')
 for spine in ax.spines.values(): spine.set_visible(False)
 cb=fig.colorbar(im,ax=ax,pad=.025,shrink=.91); cb.ax.tick_params(labelsize=13); cb.set_ticks([0,25,50,75,100])
-out=Path(__file__).resolve().parent
+out=Path(__file__).resolve().parents[1]/'figures'
 fig.savefig(out/'heatmap_f1_syn.png',dpi=200,facecolor='white')
 fig.savefig(out/'heatmap_f1_syn.svg',facecolor='white')

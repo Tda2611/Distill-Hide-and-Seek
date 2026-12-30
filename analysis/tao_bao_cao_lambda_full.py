@@ -5,8 +5,8 @@ from pathlib import Path
 from docx import Document
 from docx.shared import Cm, Pt
 
-ROOT=Path(__file__).resolve().parent
-archive=ROOT/'lambda_full_results.tar.gz'
+ROOT=Path(__file__).resolve().parents[1]
+archive=ROOT/'results'/'archives'/'lambda_full_results.tar.gz'
 with tarfile.open(archive) as t:
     def read_run(lam):
         base=f'experiments/lambda_full_20261121_183023_lam{lam}/'
@@ -71,4 +71,4 @@ p('Kết quả chỉ bao phủ tương quan đều ρ = 0,9, hai mức λ và 10
 p('Trong điều kiện khảo sát, distill có lợi rõ trên Syn5/Syn6 với cả hai λ nhưng làm giảm F1 trên Syn1/Syn2; ở λ = 0,1 tổng trung bình sáu bộ thấp hơn fixed. Đây là biến thể có điều kiện, không phải cải tiến tổng quát. Hướng tiếp theo là chọn λ và lựa chọn có dùng distill trên validation mà không dùng ground truth feature, rồi đánh giá trên nhiều lần chia và benchmark giữ lại.')
 h('9. Nguồn và tái lập')
 p('Nguồn chính: experiments/lambda_full_results.tar.gz; thư mục lambda_full_20261121_183023_lam0.1 và lam0.3, gồm config.json, metrics.jsonl, summary.json, summary.txt, log và snapshot synthetic_distill_all.py, Data_Generation.py. Bài báo: https://arxiv.org/html/2608.16689; đối chứng cũ: goc/hide_seek_results_for_chat.tar.gz. Số trên bảng được tính trực tiếp từ metrics.jsonl; các mô tả pipeline dựa trên snapshot mã trong archive.')
-out=ROOT/'Bao_cao_khao_sat_lambda_20261121.docx'; doc.save(out); print(out)
+out=ROOT/'docs'/'Bao_cao_khao_sat_lambda_20261121.docx'; doc.save(out); print(out)

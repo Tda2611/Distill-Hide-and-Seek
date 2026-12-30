@@ -6,9 +6,9 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-root=Path(__file__).resolve().parents[2]
+root=Path(__file__).resolve().parents[1]
 data={}
-with tarfile.open(root/'experiments/lambda_full_results.tar.gz') as t:
+with tarfile.open(root/'results/archives/lambda_full_results.tar.gz') as t:
     for lam in ('0.1','0.3'):
         file=f'experiments/lambda_full_20261121_183023_lam{lam}/metrics.jsonl'
         rows=[json.loads(line) for line in t.extractfile(file) if line.strip()]
@@ -41,7 +41,7 @@ for ax,lam in zip(axes,('0.1','0.3')):
     ax.set_xlabel('Chênh lệch F1 (điểm phần trăm)',fontsize=11,color='#536571',labelpad=12)
 fig.text(.075,.09,'■  Giảm F1',color=neg,fontsize=12); fig.text(.18,.09,'■  Tăng F1',color=pos,fontsize=12)
 fig.text(.075,.045,'Validation · ρ = 0,9 · 10 seed (200–209) · ghép cặp theo seed trong cùng pipeline',fontsize=10,color='#71838c')
-out=Path(__file__).resolve().parent
+out=Path(__file__).resolve().parents[1]/'figures'
 fig.savefig(out/'slide21_chenh_lech_lambda.png',dpi=200,facecolor=surface)
 fig.savefig(out/'slide21_chenh_lech_lambda.svg',facecolor=surface)
 

@@ -2,7 +2,7 @@ from pathlib import Path
 from docx import Document
 from docx.shared import Pt
 
-root = Path(__file__).resolve().parent
+root = Path(__file__).resolve().parents[1] / 'docs'
 doc = Document(root / 'Bao_cao_KPDL_Hide_and_Seek.docx')
 doc.add_page_break()
 doc.add_heading('PHẦN BỔ SUNG: PHÂN TÍCH ĐẦY ĐỦ CÁC HƯỚNG CẢI TIẾN', 0)

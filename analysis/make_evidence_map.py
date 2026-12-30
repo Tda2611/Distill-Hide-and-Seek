@@ -13,7 +13,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
-OUT = Path(__file__).resolve().parent
+OUT = Path(__file__).resolve().parents[1] / 'figures'
 SURFACE, INK, INK2, MUTED, BASE = '#fcfcfb', '#0b0b0b', '#52514e', '#898781', '#c3c2b7'
 BLUE, ORANGE, BLUE_LIGHT = '#2a78d6', '#eb6834', '#9ec5f4'
 CARD = '#ffffff'

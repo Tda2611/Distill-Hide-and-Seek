@@ -27,3 +27,10 @@ packages/lime-master/doc/
 packages/lime-master/setup.cfg
 packages/lime-master/setup.py
 l2x_models/
+
+# Ghi chú làm việc nội bộ, không công bố
+experiments/*.md
+# Dữ liệu và bản sao cục bộ
+goc/
+goc.zip
+utils/real_x_data.npz

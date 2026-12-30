@@ -5,8 +5,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-root=Path(__file__).resolve().parents[2]; data={}
-with tarfile.open(root/'experiments/lambda_full_results.tar.gz') as t:
+root=Path(__file__).resolve().parents[1]; data={}
+with tarfile.open(root/'results/archives/lambda_full_results.tar.gz') as t:
     for lam in ('0.1','0.3'):
         name=f'experiments/lambda_full_20261121_183023_lam{lam}/metrics.jsonl'
         data[lam]=[json.loads(x) for x in t.extractfile(name) if x.strip()]
@@ -31,5 +31,5 @@ for ax,metric,sets,title in [(axes[0],'f1',[f'Syn{i}' for i in range(1,7)],'(a) 
 handles=[Line2D([0],[0],color=c,linestyle=s,marker=m,lw=2.5,label=('Fixed' if meth=='fixed' else 'Distill')+' · λmax = '+lam.replace('.',',')) for lam,meth,c,s,m in settings]
 fig.legend(handles=handles,loc='lower center',bbox_to_anchor=(.5,.09),ncol=4,frameon=False,fontsize=12)
 fig.text(.5,.035,'Validation · ρ = 0,9 · trung bình 10 seed (200–209)',ha='center',fontsize=11,color='#536571')
-out=Path(__file__).resolve().parent
+out=Path(__file__).resolve().parents[1]/'figures'
 fig.savefig(out/'slide22_duong_de_doc.png',dpi=200,facecolor='white'); fig.savefig(out/'slide22_duong_de_doc.svg',facecolor='white')

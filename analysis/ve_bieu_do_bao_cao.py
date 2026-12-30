@@ -1,7 +1,7 @@
 """Vẽ biểu đồ báo cáo (chú thích tiếng Việt) từ kết quả đã chạy.
 
-Chạy từ thư mục gốc repo:  python experiments/ve_bieu_do_bao_cao.py
-Hình quét lambda chỉ được vẽ khi có thư mục experiments/lambda_sweep/lam_*/metrics.jsonl.
+Chạy từ thư mục gốc repo:  python analysis/ve_bieu_do_bao_cao.py
+Hình quét lambda chỉ được vẽ khi có thư mục results/lambda_sweep/lam_*/metrics.jsonl.
 """
 import json
 import zipfile
@@ -13,8 +13,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Patch
 
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'figures_report'
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'figures'
 SYN = ['Syn4', 'Syn5', 'Syn6']
 SYN_COLOR = ['#2a78d6', '#eb6834', '#1baf7a']
 METHODS = [('fixed', 'Hide&Seek gốc', '#2a78d6', 'o'),
@@ -23,7 +23,7 @@ plt.rcParams.update({'font.size': 11, 'axes.grid': True, 'grid.alpha': .3, 'grid
 
 
 def load(run):
-    with zipfile.ZipFile(ROOT / 'hs_all_results.zip') as z:
+    with zipfile.ZipFile(ROOT / 'results' / 'archives' / 'hs_all_results.zip') as z:
         return [json.loads(x) for x in z.read(f'{run}/metrics.jsonl').decode().splitlines() if x]
 
 
@@ -77,11 +77,11 @@ def f1_vs_rho():
 
 def lambda_sweep():
     runs = {}
-    for f in (ROOT / 'lambda_sweep').glob('lam_*/metrics.jsonl'):
+    for f in (ROOT / 'results' / 'lambda_sweep').glob('lam_*/metrics.jsonl'):
         lam = json.loads((f.parent / 'config.json').read_text())['lmbda']
         runs[lam] = [json.loads(x) for x in f.read_text().splitlines() if x]
     if len(runs) < 4:
-        print('Bỏ qua hình lambda: chưa có đủ kết quả trong experiments/lambda_sweep/')
+        print('Bỏ qua hình lambda: chưa có đủ kết quả trong results/lambda_sweep/')
         return
     lams = sorted(runs)
     panels = [('f1', 'F1 chọn đặc trưng (%)', 1), ('auc', 'ROC AUC', 1),

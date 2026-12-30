@@ -7,8 +7,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-root=Path(__file__).resolve().parents[2]; data={}
-with tarfile.open(root/'experiments/lambda_full_results.tar.gz') as t:
+root=Path(__file__).resolve().parents[1]; data={}
+with tarfile.open(root/'results/archives/lambda_full_results.tar.gz') as t:
     for lam in ('0.1','0.3'):
         path=f'experiments/lambda_full_20261121_183023_lam{lam}/metrics.jsonl'
         data[lam]=[json.loads(line) for line in t.extractfile(path) if line.strip()]
@@ -37,6 +37,6 @@ method_handles=[Line2D([0],[0],color='#343434',lw=2,linestyle='-',marker='o',lab
 fig.legend(handles=ds_handles,loc='lower center',bbox_to_anchor=(.5,.12),ncol=6,frameon=False,fontsize=12)
 fig.legend(handles=method_handles,loc='lower center',bbox_to_anchor=(.5,.065),ncol=2,frameon=False,fontsize=12)
 fig.text(.5,.018,'Validation · tương quan đều ρ = 0,9 · trung bình 10 seed (200–209); X11 chỉ có trong Syn4–Syn6',ha='center',fontsize=10,color='#52514e')
-out=Path(__file__).resolve().parent
+out=Path(__file__).resolve().parents[1]/'figures'
 fig.savefig(out/'slide22_duong_hai_lambda.png',dpi=200,facecolor='white')
 fig.savefig(out/'slide22_duong_hai_lambda.svg',facecolor='white')

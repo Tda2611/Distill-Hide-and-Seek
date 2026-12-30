@@ -1,0 +1,9 @@
+# Đủ cho Hide&Seek, chưng cất tri thức và các script phân tích.
+# Môi trường đầy đủ của tác giả (kèm phương pháp đối chứng): environments/*.yml
+numpy<2
+scipy
+pandas<2
+scikit-learn
+torch
+matplotlib
+python-docx

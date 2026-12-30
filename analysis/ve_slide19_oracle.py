@@ -7,8 +7,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-root=Path(__file__).resolve().parents[2]
-with zipfile.ZipFile(root/'experiments/hs_improvement_FULL.zip') as z:
+root=Path(__file__).resolve().parents[1]
+with zipfile.ZipFile(root/'results/archives/hs_improvement_FULL.zip') as z:
     name='hs_improvement_results/results_raw/corr_robust_20261111_204538/metrics.jsonl'
     rows=[json.loads(line) for line in z.read(name).decode('utf-8').splitlines() if line]
 datasets=['Syn5','Syn6']; methods=['fixed','mixed']; colors=['#2a78d6','#eb6834']; labels=['Fixed','Mixed oracle']
@@ -30,6 +30,6 @@ ax.set_xticks(xs,datasets,fontsize=17); ax.tick_params(length=0,labelsize=14); a
 ax.spines['left'].set_visible(False); ax.spines['bottom'].set_color('#c3c2b7')
 ax.legend(loc='upper center',bbox_to_anchor=(.5,-.14),ncol=2,frameon=False,fontsize=15)
 fig.text(.12,.055,'Đánh giá tại ρ = 0,9 · λmax = 0,3 · 10 seed (0–9)',fontsize=11,color='#777')
-out=Path(__file__).resolve().parent
+out=Path(__file__).resolve().parents[1]/'figures'
 fig.savefig(out/'slide19_fixed_mixed_oracle.png',dpi=220,facecolor='#fcfcfb')
 fig.savefig(out/'slide19_fixed_mixed_oracle.svg',facecolor='#fcfcfb')

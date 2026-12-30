@@ -1,6 +1,6 @@
 """Kiểm định t bắt cặp (một mẫu trên chênh lệch F1 chưng cất - bản gốc), hai phía, hiệu chỉnh Holm.
 
-Chạy từ gốc repo:  python -X utf8 experiments/kiem_dinh_t.py
+Chạy từ gốc repo:  python -X utf8 analysis/kiem_dinh_t.py
 """
 import collections
 import json
@@ -11,8 +11,8 @@ from pathlib import Path
 
 from scipy import stats
 
-ROOT = Path(__file__).resolve().parent
-RES = ROOT / 'ket_qua_cho_codex'
+ROOT = Path(__file__).resolve().parents[1] / 'results'
+RES = ROOT / 'runs'
 
 
 def paired(rows, keys):
@@ -66,7 +66,7 @@ for name, label in [('val_rho09', 'đều'), ('cov_block', 'khối'), ('cov_toep
     rows += [dict(r, cau_truc=label) for r in read(RES / name / 'metrics.jsonl') if r.get('rho_eval', 0.9) == 0.9]
 show('Bảng IV.4, lambda = 0,3', paired(rows, ['cau_truc', 'dataset']))
 
-with tarfile.open(ROOT / 'lambda_full_results.tar.gz') as tar:
+with tarfile.open(ROOT / 'archives' / 'lambda_full_results.tar.gz') as tar:
     for lam in ('0.1', '0.3'):
         member = next(m for m in tar.getmembers() if m.name.endswith(f'lam{lam}/metrics.jsonl'))
         lines = tar.extractfile(member).read().decode('utf-8').splitlines()

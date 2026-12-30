@@ -6,8 +6,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-root=Path(__file__).resolve().parents[2]
-with zipfile.ZipFile(root/'experiments/hs_improvement_FULL.zip') as z:
+root=Path(__file__).resolve().parents[1]
+with zipfile.ZipFile(root/'results/archives/hs_improvement_FULL.zip') as z:
     name='hs_improvement_results/results_raw/corr_robust_20261111_204538/metrics.jsonl'
     rows=[json.loads(line) for line in z.read(name).decode().splitlines() if line]
 plt.rcParams.update({'font.family':'DejaVu Sans','svg.fonttype':'none'})
@@ -30,6 +30,6 @@ for ax,ds in zip(axes,['Syn5','Syn6']):
 axes[0].set_ylabel('F1 chọn đặc trưng (%)',fontsize=15)
 fig.text(.5,.13,'Chấm nhỏ: từng seed  •  Chấm lớn: trung bình  •  Đường nối: cùng seed',ha='center',fontsize=12,color='#465d6d')
 fig.text(.5,.075,'Đánh giá tại ρ = 0,9  |  λmax = 0,3  |  10 seed (0–9)  |  Mixed sử dụng nhãn từ bộ sinh',ha='center',fontsize=11,color='#465d6d')
-out=Path(__file__).resolve().parent
+out=Path(__file__).resolve().parents[1]/'figures'
 fig.savefig(out/'slide19_oracle.png',dpi=200,facecolor='white')
 fig.savefig(out/'slide19_oracle.svg',facecolor='white')

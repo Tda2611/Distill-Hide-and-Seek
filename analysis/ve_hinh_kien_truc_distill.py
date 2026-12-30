@@ -6,7 +6,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
-OUT = Path(__file__).resolve().parent / 'figures_report'
+OUT = Path(__file__).resolve().parents[1] / 'figures'
 plt.rcParams.update({'font.size': 8.5, 'pdf.fonttype': 42, 'mathtext.fontset': 'cm'})
 INK, TEAL, BLUE, ORANGE = '#22364a', '#0f7b6c', '#2a78d6', '#c4561f'
 

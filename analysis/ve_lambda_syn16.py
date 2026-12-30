@@ -7,8 +7,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-root=Path(__file__).resolve().parents[2]
-with tarfile.open(root/'experiments/lambda_full_results.tar.gz') as archive:
+root=Path(__file__).resolve().parents[1]
+with tarfile.open(root/'results/archives/lambda_full_results.tar.gz') as archive:
     def read(lam):
         name=f'experiments/lambda_full_20261121_183023_lam{lam}/metrics.jsonl'
         return [json.loads(line) for line in archive.extractfile(name) if line.strip()]
@@ -37,6 +37,6 @@ axes[0].set_ylabel('F1 chọn đặc trưng trung bình (%)',fontsize=13,color='
 handles,labels=axes[0].get_legend_handles_labels()
 fig.legend(handles,labels,loc='lower center',bbox_to_anchor=(.5,.105),ncol=2,frameon=False,fontsize=13)
 fig.text(.075,.035,'Đánh giá trên validation · 10 seed 200–209 · Fixed và Distill ghép cặp theo seed; λ tăng dần theo lịch huấn luyện.',fontsize=10,color='#777')
-out=Path(__file__).resolve().parent
+out=Path(__file__).resolve().parents[1]/'figures'
 fig.savefig(out/'slide_lambda_fixed_distill.png',dpi=200,facecolor=surface)
 fig.savefig(out/'slide_lambda_fixed_distill.svg',facecolor=surface)

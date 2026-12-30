@@ -309,7 +309,7 @@ def fig_f(res, out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--results', type=Path, required=True)
-    ap.add_argument('--out', type=Path, default=Path(__file__).resolve().parent)
+    ap.add_argument('--out', type=Path, default=Path(__file__).resolve().parents[1] / 'figures')
     ap.add_argument('--slide', action='store_true', help='slide versions: larger text, no title/source (slide_fig*.png)')
     a = ap.parse_args()
     global SLIDE

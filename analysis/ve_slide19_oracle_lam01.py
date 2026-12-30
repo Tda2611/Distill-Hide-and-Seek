@@ -5,8 +5,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-root=Path(__file__).resolve().parents[2]
-with tarfile.open(root/'experiments/oracle_syn56_lam01_results.tar.gz') as t:
+root=Path(__file__).resolve().parents[1]
+with tarfile.open(root/'results/archives/oracle_syn56_lam01_results.tar.gz') as t:
     cfg=json.load(t.extractfile('experiments/oracle_syn56_lam01/config.json'))
     rows=[json.loads(line) for line in t.extractfile('experiments/oracle_syn56_lam01/metrics.jsonl') if line.strip()]
 assert cfg['lmbda']==.1 and cfg['fixed_rho']==.9
@@ -30,5 +30,5 @@ fig.text(.16,.855,'Chẩn đoán với nhãn từ bộ sinh · đánh giá tại
 fig.text(.30,.10,'●  Fixed: train tại ρ = 0,9',fontsize=13,color=blue)
 fig.text(.60,.10,'●  Mixed oracle: train nhiều mức ρ',fontsize=13,color=orange)
 fig.text(.16,.035,'10 seed (0–9) · λmax = 0,1 · mixed sử dụng nhãn oracle',fontsize=10,color='#788793')
-out=Path(__file__).resolve().parent
+out=Path(__file__).resolve().parents[1]/'figures'
 fig.savefig(out/'slide19_oracle_lam01.png',dpi=220,facecolor=fig.get_facecolor()); fig.savefig(out/'slide19_oracle_lam01.svg',facecolor=fig.get_facecolor())

@@ -5,11 +5,11 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-root=Path(__file__).resolve().parents[2]
-with tarfile.open(root/'experiments/oracle_syn56_lam01_results.tar.gz') as t:
+root=Path(__file__).resolve().parents[1]
+with tarfile.open(root/'results/archives/oracle_syn56_lam01_results.tar.gz') as t:
     cfg01=json.load(t.extractfile('experiments/oracle_syn56_lam01/config.json'))
     r01=[json.loads(s) for s in t.extractfile('experiments/oracle_syn56_lam01/metrics.jsonl') if s.strip()]
-with zipfile.ZipFile(root/'experiments/hs_improvement_FULL.zip') as z:
+with zipfile.ZipFile(root/'results/archives/hs_improvement_FULL.zip') as z:
     base='hs_improvement_results/results_raw/corr_robust_20261111_204538/'
     cfg03=json.loads(z.read(base+'config.json'))
     r03=[json.loads(s) for s in z.read(base+'metrics.jsonl').decode().splitlines() if s.strip()]
@@ -34,5 +34,5 @@ for ax,rows,lam in zip(axes,[r01,r03],['0,1','0,3']):
 axes[0].set_ylabel('F1 chọn đặc trưng trung bình (%)',fontsize=14)
 handles,labels=axes[0].get_legend_handles_labels(); fig.legend(handles,labels,loc='lower center',bbox_to_anchor=(.5,.105),ncol=2,frameon=False,fontsize=14)
 fig.text(.5,.045,'Đánh giá tại ρ = 0,9 · 10 seed (0–9) · Mixed sử dụng nhãn oracle',ha='center',fontsize=11,color='#536571')
-out=Path(__file__).resolve().parent
+out=Path(__file__).resolve().parents[1]/'figures'
 fig.savefig(out/'slide19_oracle_hai_lambda.png',dpi=220,facecolor='white'); fig.savefig(out/'slide19_oracle_hai_lambda.svg',facecolor='white')

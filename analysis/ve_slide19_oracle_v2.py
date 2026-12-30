@@ -5,8 +5,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-root=Path(__file__).resolve().parents[2]
-with zipfile.ZipFile(root/'experiments/hs_improvement_FULL.zip') as z:
+root=Path(__file__).resolve().parents[1]
+with zipfile.ZipFile(root/'results/archives/hs_improvement_FULL.zip') as z:
     rows=[json.loads(line) for line in z.read('hs_improvement_results/results_raw/corr_robust_20261111_204538/metrics.jsonl').decode().splitlines() if line]
 data={}
 for ds in ('Syn5','Syn6'):
@@ -39,6 +39,6 @@ fig.text(.16,.855,'Chẩn đoán với nhãn từ bộ sinh · đánh giá tại
 fig.text(.30,.10,'●  Fixed: train tại ρ = 0,9',fontsize=13,color=blue)
 fig.text(.60,.10,'●  Mixed oracle: train nhiều mức ρ',fontsize=13,color=orange)
 fig.text(.16,.035,'10 seed (0–9) · λmax = 0,3 · trung bình từng seed · mixed sử dụng nhãn oracle',fontsize=10,color='#788793')
-out=Path(__file__).resolve().parent
+out=Path(__file__).resolve().parents[1]/'figures'
 fig.savefig(out/'slide19_oracle_chuyen_nghiep.png',dpi=220,facecolor=fig.get_facecolor())
 fig.savefig(out/'slide19_oracle_chuyen_nghiep.svg',facecolor=fig.get_facecolor())

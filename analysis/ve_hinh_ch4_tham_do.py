@@ -5,7 +5,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-OUT = Path(__file__).resolve().parent / 'figures_report'
+OUT = Path(__file__).resolve().parents[1] / 'figures'
 BASE, ALT = '#2a78d6', '#eb6834'
 plt.rcParams.update({'font.size': 9, 'pdf.fonttype': 42})
 

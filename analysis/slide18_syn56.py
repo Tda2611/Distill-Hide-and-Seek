@@ -23,6 +23,6 @@ ax.set_ylabel('F1 chọn đặc trưng (%)',fontsize=17,labelpad=12)
 ax.grid(axis='y',alpha=.22); ax.spines[['top','right']].set_visible(False)
 ax.legend(loc='lower left',frameon=False,fontsize=16,ncol=2)
 ax.set_title('Tương quan cao và chất lượng chọn đặc trưng',fontsize=20,weight='bold',pad=18)
-out=Path(__file__).resolve().parent
+out=Path(__file__).resolve().parents[1]/'figures'
 fig.savefig(out/'slide18_syn56_f1.png',dpi=200,facecolor='white')
 fig.savefig(out/'slide18_syn56_f1.svg',facecolor='white')

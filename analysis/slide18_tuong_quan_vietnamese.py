@@ -8,7 +8,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-root=Path(__file__).resolve().parents[2]
+root=Path(__file__).resolve().parents[1]
 with tarfile.open(root/'goc/hide_seek_results_for_chat.tar.gz') as archive:
     path='reproduction/reports/scope/experiment3_correlated_by_dataset.csv'
     rows=list(csv.DictReader(io.TextIOWrapper(archive.extractfile(path),encoding='utf-8')))
@@ -38,6 +38,6 @@ axes[1].set_ylabel('Tỷ lệ chọn đúng X11 trung bình (%)',fontsize=15)
 axes[1].set_ylim(70,102); axes[1].legend(loc='lower left',ncol=3,frameon=False,fontsize=12)
 fig.suptitle('Hide&Seek khi tương quan giữa các đặc trưng tăng',fontsize=23,weight='bold')
 fig.text(.5,.065,'Trung bình 21 seed; vùng mờ: ± độ lệch chuẩn của Syn5 và Syn6.\nλmax thay đổi theo ρ; từ ρ = 0,6 đến 0,9: λmax = 0,1.',ha='center',fontsize=11,color='#333',linespacing=1.5)
-out=Path(__file__).resolve().parent
+out=Path(__file__).resolve().parents[1]/'figures'
 fig.savefig(out/'slide18_tuong_quan_tieng_viet.png',dpi=200,facecolor='white')
 fig.savefig(out/'slide18_tuong_quan_tieng_viet.svg',facecolor='white')

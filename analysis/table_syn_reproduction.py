@@ -35,6 +35,6 @@ for i in range(6):
             ax.text(x+.48+j*.94,y,'—' if value is None else f'{value:.1f}',ha='center',fontsize=19,weight='bold' if best else 'normal',color='#788b99' if value is None else '#142f43')
 ax.plot([0,11.1],[.1,.1],color='#425466',lw=1)
 fig.tight_layout(pad=1)
-out=Path(__file__).resolve().parent
+out=Path(__file__).resolve().parents[1]/'figures'
 fig.savefig(out/'table_syn_reproduction.png',dpi=180,bbox_inches='tight')
 fig.savefig(out/'table_syn_reproduction.svg',bbox_inches='tight')

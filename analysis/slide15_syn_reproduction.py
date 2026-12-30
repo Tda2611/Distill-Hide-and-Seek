@@ -35,6 +35,6 @@ for (i,j),cell in tb.get_celld().items():
 fig.text(.70,.28,'Chênh lệch lớn nhất:\nTPR 0,32 điểm · FDR 0,11 điểm',fontsize=12,color='#173c55',linespacing=1.5)
 fig.text(.06,.09,'Nguồn: báo cáo nhóm Hide_Seek (2).pdf, bảng III.2, tr. 50. F1 gốc không có trong bảng; không suy ra F1 từ TPR/FDR.',fontsize=10,color='#486581')
 fig.text(.06,.055,'Đối chiếu TPR/FDR cùng chỉ số trung vị; sai khác seed, cấu hình và cách tổng hợp cần kiểm tra trước khi khẳng định tương đương.',fontsize=10,color='#486581')
-out=Path(__file__).resolve().parent
+out=Path(__file__).resolve().parents[1]/'figures'
 fig.savefig(out/'slide15_syn_reproduction.png',dpi=180,facecolor=fig.get_facecolor())
 fig.savefig(out/'slide15_syn_reproduction.svg',facecolor=fig.get_facecolor())

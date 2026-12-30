@@ -6,8 +6,8 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-root=Path(__file__).resolve().parents[2]; results={}
-with tarfile.open(root/'experiments/lambda_full_results.tar.gz') as t:
+root=Path(__file__).resolve().parents[1]; results={}
+with tarfile.open(root/'results/archives/lambda_full_results.tar.gz') as t:
     for lam in ('0.1','0.3'):
         n=f'experiments/lambda_full_20261121_183023_lam{lam}/metrics.jsonl'
         rows=[json.loads(line) for line in t.extractfile(n) if line.strip()]
@@ -30,6 +30,6 @@ ax.set_ylim(0,105); ax.set_yticks([0,20,40,60,80,100]); ax.tick_params(length=0,
 ax.grid(axis='y',color='#e1e0d9',linewidth=.8); ax.set_axisbelow(True)
 ax.spines[['top','right','left']].set_visible(False); ax.spines['bottom'].set_color('#c3c2b7')
 ax.legend(loc='upper center',bbox_to_anchor=(.5,-.14),ncol=2,frameon=False,fontsize=14)
-out=Path(__file__).resolve().parent
+out=Path(__file__).resolve().parents[1]/'figures'
 fig.savefig(out/'slide22_lambda_trungbinh.png',dpi=220,facecolor=surface)
 fig.savefig(out/'slide22_lambda_trungbinh.svg',facecolor=surface)

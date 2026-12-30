@@ -60,6 +60,6 @@ p('Tuy nhiên, cải thiện có điều kiện: Syn1/Syn2 giảm trong pilot, C
 h('5. Nguồn số liệu và khả năng đối chiếu')
 p('Kết quả thí nghiệm cũ: experiments/hs_improvement_FULL.zip, thư mục results_raw/val_rho09, cov_block, cov_toeplitz, real_x_v2 và các đối chứng. Kết quả synthetic và nhãn thật mới: experiments/report_new_metrics_v2.tar.gz; Syn3/Syn4 xác nhận ở experiments/syn_confirm_rho09; pilot Syn1–Syn6 ở syn_retry_rho*. California test: experiments/california_test_confirm_results.tar.gz, thư mục california_distill_test_confirm. Kết quả mặt nạ Credit/TCGA: experiments/hs_real_labels_bootstrap_results.zip. Các đường dẫn là nguồn dữ liệu nội bộ dự án; giữ config.json và metrics để kiểm tra lại từng bảng.')
 p('Lưu ý: dàn ý thuyết trình cũ có các phát biểu “chưa có nhãn thật” và “chưa thử California”, hiện không còn đúng. Kết quả mới cần được bổ sung khi dựng slide. Các tập seed trong các thí nghiệm là các lần chạy huấn luyện, không bảo đảm tính độc lập giữa mọi phép so sánh thống kê.')
-out=Path(__file__).resolve().parent/'Bao_cao_KPDL_Hide_and_Seek.docx'
+out=Path(__file__).resolve().parents[1]/'docs'/'Bao_cao_KPDL_Hide_and_Seek.docx'
 doc.save(out)
 print(out)
