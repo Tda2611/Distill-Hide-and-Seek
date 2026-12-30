@@ -58,7 +58,7 @@ python analysis/kiem_dinh_t.py
 ## Cài đặt
 
 ```bash
-git clone https://github.com/Tda2611/Hide-Seek.git Distill-Hide-and-Seek
+git clone https://github.com/Tda2611/Distill-Hide-and-Seek.git
 cd Distill-Hide-and-Seek
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
