@@ -1,0 +1,14 @@
+{
+  "fixed": {
+    "jaccard_threshold": 0.5794141007830491,
+    "jaccard_top_k": 0.05863885377159713,
+    "empty_mask_rate": 0.0,
+    "selected_mean": 69.13628318584071
+  },
+  "distill": {
+    "jaccard_threshold": 0.904858898380254,
+    "jaccard_top_k": 0.0495188931029639,
+    "empty_mask_rate": 0.0,
+    "selected_mean": 94.6495575221239
+  }
+}

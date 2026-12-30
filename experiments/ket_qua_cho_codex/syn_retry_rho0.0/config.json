@@ -1,0 +1,53 @@
+{
+  "output": "experiments/syn_retry_rho0.0",
+  "datasets": [
+    "Syn1",
+    "Syn2",
+    "Syn3",
+    "Syn4",
+    "Syn5",
+    "Syn6"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "methods": [
+    "fixed",
+    "distill"
+  ],
+  "log_curve": false,
+  "whiten_eps": 0.001,
+  "distill_betas": [
+    0.0,
+    0.33,
+    0.66
+  ],
+  "distill_n": 10000,
+  "cov_structure": "equi",
+  "teacher_epochs": 300,
+  "teacher_ensemble": 1,
+  "filter_keep": 1.0,
+  "oracle_labels": false,
+  "fixed_rho": 0.0,
+  "mix_rhos": [
+    0.0,
+    0.3,
+    0.6,
+    0.9
+  ],
+  "mix_weights": null,
+  "reweight_beta": 0.3,
+  "eval_rhos": [
+    0.0
+  ],
+  "epochs": 500,
+  "train_n": 10000,
+  "validation_n": 10000,
+  "draws": 3,
+  "lmbda": 0.3,
+  "data_seed_base": 141000
+}

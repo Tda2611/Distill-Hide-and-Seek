@@ -1,0 +1,34 @@
+{
+  "data": "experiments/tests_california/df.csv",
+  "output": "experiments/california_distill_val_pilot",
+  "methods": [
+    "fixed",
+    "distill",
+    "same_corr"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "split_seed": 42,
+  "stage": "validation",
+  "epochs": 500,
+  "teacher_epochs": 300,
+  "lmbda": 0.06,
+  "draws": 5,
+  "device": "cpu",
+  "features": [
+    "medinc",
+    "houseage",
+    "averooms",
+    "avebedrms",
+    "population",
+    "aveoccup",
+    "longitude"
+  ],
+  "train_n": 12828,
+  "eval_n": 1604
+}

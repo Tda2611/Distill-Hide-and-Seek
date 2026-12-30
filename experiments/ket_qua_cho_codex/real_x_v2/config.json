@@ -1,0 +1,284 @@
+{
+  "data": "/home/user/real_x_data.npz",
+  "output": "real_x_v2",
+  "keys": null,
+  "syn": [
+    "Syn5",
+    "Syn6"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "methods": [
+    "fixed",
+    "indep",
+    "distill",
+    "distill_oracle"
+  ],
+  "epochs": 500,
+  "train_n": 8000,
+  "val_n": 4000,
+  "draws": 3,
+  "lmbda": 0.3,
+  "distill_betas": [
+    0.0,
+    0.33,
+    0.66
+  ],
+  "distill_n": 8000,
+  "teacher_epochs": 300,
+  "seed_base": 151000,
+  "meta": {
+    "superconduct__high": {
+      "dataset": "superconduct",
+      "mode": "high",
+      "n": 21263,
+      "d_available": 75,
+      "columns": [
+        "entropy_Valence",
+        "entropy_Density",
+        "wtd_entropy_FusionHeat",
+        "entropy_ElectronAffinity",
+        "entropy_fie",
+        "wtd_entropy_atomic_mass",
+        "entropy_atomic_mass",
+        "entropy_FusionHeat",
+        "wtd_entropy_Valence",
+        "wtd_entropy_atomic_radius",
+        "entropy_atomic_radius"
+      ],
+      "mean_abs_corr": 0.8760897676487069,
+      "max_abs_corr": 0.978986388221524,
+      "frac_pairs_gt_0_7": 1.0
+    },
+    "superconduct__low": {
+      "dataset": "superconduct",
+      "mode": "low",
+      "n": 21263,
+      "d_available": 75,
+      "columns": [
+        "std_FusionHeat",
+        "gmean_fie",
+        "mean_ElectronAffinity",
+        "wtd_range_ThermalConductivity",
+        "wtd_range_fie",
+        "wtd_gmean_Density",
+        "wtd_entropy_Density",
+        "mean_atomic_mass",
+        "wtd_mean_ThermalConductivity",
+        "std_Valence",
+        "wtd_range_atomic_radius"
+      ],
+      "mean_abs_corr": 0.1414773486418014,
+      "max_abs_corr": 0.8367769861133039,
+      "frac_pairs_gt_0_7": 0.01818181818181818
+    },
+    "house_16H__high": {
+      "dataset": "house_16H",
+      "mode": "high",
+      "n": 22784,
+      "d_available": 12,
+      "columns": [
+        "P5p1",
+        "H13p1",
+        "P14p9",
+        "H2p2",
+        "P27p4",
+        "P15p1",
+        "H10p1",
+        "P1",
+        "P11p4",
+        "P16p2",
+        "H18pA"
+      ],
+      "mean_abs_corr": 0.26868307406566705,
+      "max_abs_corr": 0.8655001538682983,
+      "frac_pairs_gt_0_7": 0.03636363636363636
+    },
+    "house_16H__low": {
+      "dataset": "house_16H",
+      "mode": "low",
+      "n": 22784,
+      "d_available": 12,
+      "columns": [
+        "P5p1",
+        "P11p4",
+        "P1",
+        "P14p9",
+        "P27p4",
+        "H18pA",
+        "H10p1",
+        "P15p1",
+        "H13p1",
+        "H40p4",
+        "H2p2"
+      ],
+      "mean_abs_corr": 0.2175779787249364,
+      "max_abs_corr": 0.8237032550462984,
+      "frac_pairs_gt_0_7": 0.01818181818181818
+    },
+    "house_sales__high": {
+      "dataset": "house_sales",
+      "mode": "high",
+      "n": 21613,
+      "d_available": 11,
+      "columns": [
+        "price",
+        "zipcode",
+        "sqft_living15",
+        "lat",
+        "long",
+        "sqft_above",
+        "sqft_lot",
+        "sqft_lot15",
+        "bathrooms",
+        "sqft_living",
+        "yr_built"
+      ],
+      "mean_abs_corr": 0.31473521147654115,
+      "max_abs_corr": 0.9246163565103899,
+      "frac_pairs_gt_0_7": 0.07272727272727272
+    },
+    "Ailerons__high": {
+      "dataset": "Ailerons",
+      "mode": "high",
+      "n": 13750,
+      "d_available": 15,
+      "columns": [
+        "SeTime14",
+        "climbRate",
+        "SeTime2",
+        "Sgz",
+        "diffClb",
+        "SeTime6",
+        "absRoll",
+        "curPitch",
+        "SeTime1",
+        "SeTime10",
+        "q"
+      ],
+      "mean_abs_corr": 0.41541621942406226,
+      "max_abs_corr": 0.9794158013842105,
+      "frac_pairs_gt_0_7": 0.21818181818181817
+    },
+    "Ailerons__low": {
+      "dataset": "Ailerons",
+      "mode": "low",
+      "n": 13750,
+      "d_available": 15,
+      "columns": [
+        "curRoll",
+        "SeTime1",
+        "diffClb",
+        "curPitch",
+        "climbRate",
+        "absRoll",
+        "SeTime14",
+        "diffRollRate",
+        "diffDiffClb",
+        "p",
+        "Sgz"
+      ],
+      "mean_abs_corr": 0.17711822334294103,
+      "max_abs_corr": 0.9018401850397832,
+      "frac_pairs_gt_0_7": 0.03636363636363636
+    },
+    "elevators__high": {
+      "dataset": "elevators",
+      "mode": "high",
+      "n": 16599,
+      "d_available": 12,
+      "columns": [
+        "q",
+        "p",
+        "SaTime1",
+        "climbRate",
+        "curRoll",
+        "SaTime2",
+        "diffClb",
+        "Sgz",
+        "absRoll",
+        "SaTime4",
+        "diffRollRate"
+      ],
+      "mean_abs_corr": 0.2758703011652504,
+      "max_abs_corr": 0.9797103730446993,
+      "frac_pairs_gt_0_7": 0.07272727272727272
+    },
+    "elevators__low": {
+      "dataset": "elevators",
+      "mode": "low",
+      "n": 16599,
+      "d_available": 12,
+      "columns": [
+        "curRoll",
+        "q",
+        "absRoll",
+        "SaTime2",
+        "climbRate",
+        "diffClb",
+        "SaTime1",
+        "diffRollRate",
+        "p",
+        "diffDiffClb",
+        "Sgz"
+      ],
+      "mean_abs_corr": 0.21033189450734038,
+      "max_abs_corr": 0.9715555684668084,
+      "frac_pairs_gt_0_7": 0.03636363636363636
+    },
+    "Higgs__high": {
+      "dataset": "Higgs",
+      "mode": "high",
+      "n": 98049,
+      "d_available": 24,
+      "columns": [
+        "jet1pt",
+        "jet4pt",
+        "m_jlv",
+        "missing_energy_magnitude",
+        "m_jjj",
+        "m_wbb",
+        "jet3pt",
+        "m_jj",
+        "m_bb",
+        "m_wwbb",
+        "jet2pt"
+      ],
+      "mean_abs_corr": 0.24538964366508503,
+      "max_abs_corr": 0.8859340885479503,
+      "frac_pairs_gt_0_7": 0.01818181818181818
+    },
+    "Higgs__low": {
+      "dataset": "Higgs",
+      "mode": "low",
+      "n": 98049,
+      "d_available": 24,
+      "columns": [
+        "missing_energy_phi",
+        "m_lv",
+        "lepton_pT",
+        "jet2phi",
+        "jet3phi",
+        "jet3eta",
+        "jet4eta",
+        "lepton_phi",
+        "m_jj",
+        "jet4phi",
+        "m_bb"
+      ],
+      "mean_abs_corr": 0.01751816298372908,
+      "max_abs_corr": 0.17816043846797017,
+      "frac_pairs_gt_0_7": 0.0
+    }
+  }
+}

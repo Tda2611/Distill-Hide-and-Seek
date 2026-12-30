@@ -1,0 +1,5 @@
+dataset rho_eval method   n    F1 mean±std  worst    TPR    FDR    sel switch    AUC    ACC | vs fixed: dF1  wins
+Syn3    0.9      distill  10   87.74± 6.51  79.30   80.0    0.0  0.291    nan  0.866  80.47 |   +14.29  9/10
+Syn3    0.9      fixed   10   73.45± 9.44  55.71   59.9    0.0  0.218    nan  0.864  80.36 | 
+Syn4    0.9      distill  10   72.69± 3.39  66.05   63.9    0.8  0.244  1.000  0.861  76.49 |    +2.75  8/10
+Syn4    0.9      fixed   10   69.93± 3.26  63.36   59.8    0.4  0.226  0.996  0.862  76.58 | 

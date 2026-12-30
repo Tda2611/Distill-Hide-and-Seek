@@ -1,0 +1,53 @@
+{
+  "output": "cov_block",
+  "datasets": [
+    "Syn4",
+    "Syn5",
+    "Syn6"
+  ],
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "methods": [
+    "fixed",
+    "distill"
+  ],
+  "distill_betas": [
+    0.0,
+    0.33,
+    0.66
+  ],
+  "distill_n": 10000,
+  "cov_structure": "block",
+  "teacher_epochs": 300,
+  "oracle_labels": false,
+  "fixed_rho": 0.9,
+  "mix_rhos": [
+    0.0,
+    0.3,
+    0.6,
+    0.9
+  ],
+  "mix_weights": null,
+  "reweight_beta": 0.3,
+  "eval_rhos": [
+    0.0,
+    0.5,
+    0.9
+  ],
+  "epochs": 500,
+  "train_n": 10000,
+  "validation_n": 10000,
+  "draws": 3,
+  "lmbda": 0.3,
+  "data_seed_base": 141000
+}

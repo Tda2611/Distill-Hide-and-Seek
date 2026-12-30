@@ -1,0 +1,8 @@
+{
+  "distill": {
+    "jaccard_threshold": 0.3980580542347931,
+    "jaccard_top_k": 0.11182964721745885,
+    "empty_mask_rate": 0.0,
+    "selected_mean": 41.541228070175436
+  }
+}

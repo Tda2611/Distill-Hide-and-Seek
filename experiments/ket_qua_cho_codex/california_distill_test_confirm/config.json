@@ -1,0 +1,39 @@
+{
+  "data": "experiments/tests_california/df.csv",
+  "output": "experiments/california_distill_test_confirm",
+  "methods": [
+    "fixed",
+    "distill",
+    "same_corr"
+  ],
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "split_seed": 42,
+  "stage": "test",
+  "epochs": 500,
+  "teacher_epochs": 300,
+  "lmbda": 0.06,
+  "draws": 5,
+  "device": "cpu",
+  "features": [
+    "medinc",
+    "houseage",
+    "averooms",
+    "avebedrms",
+    "population",
+    "aveoccup",
+    "longitude"
+  ],
+  "train_n": 12828,
+  "eval_n": 1604
+}
