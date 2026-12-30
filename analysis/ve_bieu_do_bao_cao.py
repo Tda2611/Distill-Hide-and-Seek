@@ -18,7 +18,7 @@ OUT = ROOT / 'figures'
 SYN = ['Syn4', 'Syn5', 'Syn6']
 SYN_COLOR = ['#2a78d6', '#eb6834', '#1baf7a']
 METHODS = [('fixed', 'Hide&Seek gốc', '#2a78d6', 'o'),
-           ('distill', 'Hide&Seek + distill', '#eb6834', 's')]
+           ('distill', 'Hide&Seek chưng cất', '#eb6834', 's')]
 plt.rcParams.update({'font.size': 11, 'axes.grid': True, 'grid.alpha': .3, 'grid.linestyle': '--'})
 
 
