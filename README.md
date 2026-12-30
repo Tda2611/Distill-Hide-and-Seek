@@ -1,4 +1,6 @@
-# Hide&Seek dưới tương quan đặc trưng cao
+# Distill Hide&Seek
+
+**Cải tiến Hide&Seek bằng chưng cất tri thức khi các đặc trưng tương quan cao.**
 
 Tái lập và cải tiến **Hide&Seek**, phương pháp instance-wise feature selection (lựa chọn đặc trưng theo từng mẫu).
 Đồ án môn Khai phá dữ liệu, VNU-UET, Nhóm 12.
@@ -13,7 +15,7 @@ Khi các đặc trưng tương quan mạnh, selector (bộ lựa chọn) khó ph
 Nhóm thử knowledge distillation (chưng cất tri thức): sinh thêm mẫu ít tương quan hơn, cho teacher (mô hình giáo viên)
 gán soft label (nhãn mềm), rồi huấn luyện Hide&Seek trên cả mẫu gốc và mẫu bổ sung. Kiến trúc Hide&Seek giữ nguyên.
 
-![Sơ đồ chưng cất tri thức](figures/ch4_kien_truc_distill.png)
+![Kiến trúc Distill Hide&Seek](figures/kien_truc_distill_hide_seek.png)
 
 ## Kết quả
 
@@ -56,8 +58,8 @@ python analysis/kiem_dinh_t.py
 ## Cài đặt
 
 ```bash
-git clone https://github.com/Tda2611/Hide-Seek.git
-cd Hide-Seek
+git clone https://github.com/Tda2611/Hide-Seek.git Distill-Hide-and-Seek
+cd Distill-Hide-and-Seek
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
