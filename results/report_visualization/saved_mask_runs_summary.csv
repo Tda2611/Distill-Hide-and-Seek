@@ -1,0 +1,4 @@
+seed,n,F1_mean_pct,X11_selected_pct,truth_identical,labels_identical
+0,10000,51.32982900432901,76.36,False,False
+1,10000,12.94788677988678,16.25,False,False
+2,10000,57.358508658008645,100.0,False,False

@@ -1,0 +1,435 @@
+{
+  "cases": [
+    {
+      "case": "B_base_exactly_correct",
+      "selection_rule": "first sample whose binary mask equals the ground truth",
+      "matching_samples_per_seed": {
+        "0": 0,
+        "1": 0,
+        "2": 0
+      },
+      "total_samples": 10000
+    },
+    {
+      "case": "M_typical",
+      "selection_rule": "first sample whose F1 equals the median F1 of that seed",
+      "matching_samples_per_seed": {
+        "0": 4842,
+        "1": 8278,
+        "2": 5072
+      },
+      "total_samples": 10000,
+      "sample": {
+        "dataset": "Syn6",
+        "rho": 0.9,
+        "lambda_max": 0.3,
+        "seed": 0,
+        "sample_id": 1,
+        "source": "saved: hs_reproduction_pkl.zip::improvement/v0/marginal/results_2026-11-05_23-33-31_Syn6_hide_and_seek_m=hide_and_seek_e=500_l=0.3_b=None_seed=0_k=use_gtruth_f=11_bn=False_p=2_vl=False_dm=synthetic_en=None_cs=None_pm=mrgl_rho=0.9_sq=None_t=mc.pkl",
+        "inputs_provenance": "not recoverable on this machine",
+        "x": null,
+        "x11": null,
+        "branch": "U3 (X11 >= 0)",
+        "label_rule": "P(y=1) = 1/(1+exp(U)); U2 = X3^2+X4^2+X5^2+X6^2-4; U3 = -10 sin(0.2 X7) + |X8| + X9 + exp(-X10) - 2.4",
+        "y": 0,
+        "ground_truth_mask": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hide_and_seek": {
+          "soft_mask": [
+            6.275769834362954e-12,
+            2.6101680816736916e-09,
+            9.551959917475372e-11,
+            9.487243456118843e-12,
+            7.997754541966273e-11,
+            7.754318021024886e-12,
+            0.9999998807907104,
+            2.0643972220568685e-07,
+            2.8193001266885176e-09,
+            6.649802930525084e-10,
+            0.9999898672103882
+          ],
+          "binary_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "predicted_proba": [
+            0.09441660344600677,
+            0.905583381652832
+          ],
+          "predicted_class": 1,
+          "selected_correct": [
+            "X7",
+            "X11"
+          ],
+          "selected_wrong": [],
+          "missed": [
+            "X8",
+            "X9",
+            "X10"
+          ],
+          "TP": 2,
+          "FP": 0,
+          "FN": 3,
+          "TPR": 0.4,
+          "FDR": 0.0,
+          "F1": 0.5714285714285714
+        },
+        "distill_hide_and_seek": null
+      }
+    },
+    {
+      "case": "D1_switch_missed",
+      "selection_rule": "first sample where X11 is not selected",
+      "matching_samples_per_seed": {
+        "0": 2364,
+        "1": 8375,
+        "2": 0
+      },
+      "total_samples": 10000,
+      "sample": {
+        "dataset": "Syn6",
+        "rho": 0.9,
+        "lambda_max": 0.3,
+        "seed": 0,
+        "sample_id": 0,
+        "source": "saved: hs_reproduction_pkl.zip::improvement/v0/marginal/results_2026-11-05_23-33-31_Syn6_hide_and_seek_m=hide_and_seek_e=500_l=0.3_b=None_seed=0_k=use_gtruth_f=11_bn=False_p=2_vl=False_dm=synthetic_en=None_cs=None_pm=mrgl_rho=0.9_sq=None_t=mc.pkl",
+        "inputs_provenance": "not recoverable on this machine",
+        "x": null,
+        "x11": null,
+        "branch": "U2 (X11 < 0)",
+        "label_rule": "P(y=1) = 1/(1+exp(U)); U2 = X3^2+X4^2+X5^2+X6^2-4; U3 = -10 sin(0.2 X7) + |X8| + X9 + exp(-X10) - 2.4",
+        "y": 0,
+        "ground_truth_mask": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "hide_and_seek": {
+          "soft_mask": [
+            7.632883352926001e-06,
+            0.00037572611472569406,
+            0.9983684420585632,
+            0.9983185529708862,
+            0.9965865612030029,
+            0.9966687560081482,
+            0.9907916784286499,
+            0.9871605634689331,
+            0.0001398919557686895,
+            6.7664104790310375e-06,
+            0.006208161357790232
+          ],
+          "binary_mask": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "predicted_proba": [
+            0.9224121570587158,
+            0.07758779078722
+          ],
+          "predicted_class": 0,
+          "selected_correct": [
+            "X3",
+            "X4",
+            "X5",
+            "X6"
+          ],
+          "selected_wrong": [
+            "X7",
+            "X8"
+          ],
+          "missed": [
+            "X11"
+          ],
+          "TP": 4,
+          "FP": 2,
+          "FN": 1,
+          "TPR": 0.8,
+          "FDR": 0.3333333333333333,
+          "F1": 0.7272727272727273
+        },
+        "distill_hide_and_seek": null
+      }
+    },
+    {
+      "case": "D2_switch_kept_branch_missed",
+      "selection_rule": "first sample with X11 selected but another true feature missed",
+      "matching_samples_per_seed": {
+        "0": 7636,
+        "1": 1,
+        "2": 8073
+      },
+      "total_samples": 10000,
+      "sample": {
+        "dataset": "Syn6",
+        "rho": 0.9,
+        "lambda_max": 0.3,
+        "seed": 0,
+        "sample_id": 1,
+        "source": "saved: hs_reproduction_pkl.zip::improvement/v0/marginal/results_2026-11-05_23-33-31_Syn6_hide_and_seek_m=hide_and_seek_e=500_l=0.3_b=None_seed=0_k=use_gtruth_f=11_bn=False_p=2_vl=False_dm=synthetic_en=None_cs=None_pm=mrgl_rho=0.9_sq=None_t=mc.pkl",
+        "inputs_provenance": "not recoverable on this machine",
+        "x": null,
+        "x11": null,
+        "branch": "U3 (X11 >= 0)",
+        "label_rule": "P(y=1) = 1/(1+exp(U)); U2 = X3^2+X4^2+X5^2+X6^2-4; U3 = -10 sin(0.2 X7) + |X8| + X9 + exp(-X10) - 2.4",
+        "y": 0,
+        "ground_truth_mask": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hide_and_seek": {
+          "soft_mask": [
+            6.275769834362954e-12,
+            2.6101680816736916e-09,
+            9.551959917475372e-11,
+            9.487243456118843e-12,
+            7.997754541966273e-11,
+            7.754318021024886e-12,
+            0.9999998807907104,
+            2.0643972220568685e-07,
+            2.8193001266885176e-09,
+            6.649802930525084e-10,
+            0.9999898672103882
+          ],
+          "binary_mask": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "predicted_proba": [
+            0.09441660344600677,
+            0.905583381652832
+          ],
+          "predicted_class": 1,
+          "selected_correct": [
+            "X7",
+            "X11"
+          ],
+          "selected_wrong": [],
+          "missed": [
+            "X8",
+            "X9",
+            "X10"
+          ],
+          "TP": 2,
+          "FP": 0,
+          "FN": 3,
+          "TPR": 0.4,
+          "FDR": 0.0,
+          "F1": 0.5714285714285714
+        },
+        "distill_hide_and_seek": null
+      }
+    },
+    {
+      "case": "E_false_positive",
+      "selection_rule": "first sample with at least one wrongly selected feature",
+      "matching_samples_per_seed": {
+        "0": 2272,
+        "1": 1694,
+        "2": 4387
+      },
+      "total_samples": 10000,
+      "sample": {
+        "dataset": "Syn6",
+        "rho": 0.9,
+        "lambda_max": 0.3,
+        "seed": 0,
+        "sample_id": 0,
+        "source": "saved: hs_reproduction_pkl.zip::improvement/v0/marginal/results_2026-11-05_23-33-31_Syn6_hide_and_seek_m=hide_and_seek_e=500_l=0.3_b=None_seed=0_k=use_gtruth_f=11_bn=False_p=2_vl=False_dm=synthetic_en=None_cs=None_pm=mrgl_rho=0.9_sq=None_t=mc.pkl",
+        "inputs_provenance": "not recoverable on this machine",
+        "x": null,
+        "x11": null,
+        "branch": "U2 (X11 < 0)",
+        "label_rule": "P(y=1) = 1/(1+exp(U)); U2 = X3^2+X4^2+X5^2+X6^2-4; U3 = -10 sin(0.2 X7) + |X8| + X9 + exp(-X10) - 2.4",
+        "y": 0,
+        "ground_truth_mask": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "hide_and_seek": {
+          "soft_mask": [
+            7.632883352926001e-06,
+            0.00037572611472569406,
+            0.9983684420585632,
+            0.9983185529708862,
+            0.9965865612030029,
+            0.9966687560081482,
+            0.9907916784286499,
+            0.9871605634689331,
+            0.0001398919557686895,
+            6.7664104790310375e-06,
+            0.006208161357790232
+          ],
+          "binary_mask": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "predicted_proba": [
+            0.9224121570587158,
+            0.07758779078722
+          ],
+          "predicted_class": 0,
+          "selected_correct": [
+            "X3",
+            "X4",
+            "X5",
+            "X6"
+          ],
+          "selected_wrong": [
+            "X7",
+            "X8"
+          ],
+          "missed": [
+            "X11"
+          ],
+          "TP": 4,
+          "FP": 2,
+          "FN": 1,
+          "TPR": 0.8,
+          "FDR": 0.3333333333333333,
+          "F1": 0.7272727272727273
+        },
+        "distill_hide_and_seek": null
+      }
+    },
+    {
+      "case": "B_base_exactly_correct_binary_only",
+      "selection_rule": "first model seed, then first sample_id, whose binary mask equals the ground truth",
+      "matching_samples_per_model_seed": [
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total_samples": 10000,
+      "sample": {
+        "dataset": "Syn6",
+        "rho": 0.9,
+        "lambda_max": 0.3,
+        "model_seed": 0,
+        "data_seed": 96000,
+        "sample_id": 320,
+        "source": "saved: hs_earlier_phase.zip::hs_paper_1328fde/results_uncertainty_rho09_01/Syn6_masks.npz",
+        "branch": "U2 (X11 < 0)",
+        "ground_truth_mask": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "hide_and_seek": {
+          "soft_mask": null,
+          "binary_mask": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "TP": 5,
+          "FP": 0,
+          "FN": 0,
+          "TPR": 1.0,
+          "FDR": 0.0,
+          "F1": 1.0
+        },
+        "distill_hide_and_seek": null
+      }
+    }
+  ],
+  "not_available": {
+    "A_distill_recovers_missed_feature": "no per-sample Distill mask was saved for synthetic data",
+    "C_distill_worse_than_base": "no per-sample Distill mask was saved for synthetic data"
+  }
+}
