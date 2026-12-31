@@ -6,7 +6,7 @@ Hãy dịch **toàn bộ** bài báo đính kèm sang tiếng Việt và tạo m
 
 **Bài báo:** Ellinson, Afshar, Cripps, *Hide&Seek: Learning to Explain in an End-to-End Differentiable Network*, ICML 2026, arXiv:2608.16689v1 (27 trang). Nếu tôi chưa đính kèm PDF, tải tại https://arxiv.org/pdf/2608.16689v1. Nếu không đọc được toàn văn, hãy nói ngay và dừng, **không dịch theo trí nhớ**.
 
-**Hình đã chuẩn bị sẵn:** thư mục `docs/dich_bai_bao/hinh/` của https://github.com/Tda2611/Distill-Hide-and-Seek (tệp PDF vector, nhãn đã là tiếng Việt). Tôi sẽ tự tải thư mục này lên Overleaf; trong mã LaTeX chỉ cần gọi `hinh/<tên tệp>`.
+**Hình đã chuẩn bị sẵn:** thư mục `docs/dich_bai_bao/hinh/` của https://github.com/Tda2611/Distill-Hide-and-Seek (tệp PDF vector, nhãn đã là tiếng Việt). Tôi sẽ tự tải thư mục này lên Overleaf; trong mã LaTeX gọi `translation/hinh/<tên tệp>` (đường dẫn tính từ gốc dự án).
 
 ## 1. Trung thành tuyệt đối
 
@@ -76,7 +76,7 @@ Tiếng Việt dài hơn tiếng Anh. Khi tràn trang, được giảm giãn dò
 ## 4. Hình và bảng
 
 - Bảng gõ lại bằng LaTeX, không chụp ảnh.
-- Hình 1: `hinh/hinh01.png` (ảnh kiến trúc của tôi, nhãn "Mạng tạo mặt nạ", "Mạng dự đoán"), rộng hết trang. Không vẽ lại. (`hinh01_goc_tham_khao.pdf` là bản gốc để tham khảo.) Trong chú thích, gọi Hide là mạng tạo mặt nạ và Seek là mạng dự đoán cho khớp hình.
+- Hình 1: `translation/hinh/hinh01.png` (ảnh kiến trúc của tôi, nhãn "Mạng tạo mặt nạ", "Mạng dự đoán"), rộng hết trang. Không vẽ lại. (`hinh01_goc_tham_khao.pdf` là bản gốc để tham khảo.) Trong chú thích, gọi Hide là mạng tạo mặt nạ và Seek là mạng dự đoán cho khớp hình.
 - Hình 2–5, 8, 9, 11, 12: `hinh02.pdf` … `hinh12.pdf` tương ứng.
 - Hình 6: (a) là bảng gõ bằng LaTeX, (b) là `hinh06b.pdf`.
 - Hình 7: `hinh07a.pdf`, `hinh07b.pdf`, `hinh07c.pdf`, hai hình trên, một hình dưới.
@@ -85,7 +85,18 @@ Tiếng Việt dài hơn tiếng Anh. Khi tràn trang, được giảm giãn dò
 
 ## 5. Cách làm và sản phẩm
 
-- Cấu trúc: `main.tex`, `sections/01-….tex` (mỗi mục lớn một tệp), `appendix/A-….tex` đến `F-….tex`, `tables/`, `references.tex`, `README.md`.
+**Bản dịch là một phần của báo cáo đã có trên Overleaf, không phải dự án mới.** Cấu trúc hiện tại:
+
+```
+anh/  chapters/chapter01 … chapter05/  config/  frontmatter/  translation/
+hs-phuluc.tex  logo_uet.pdf  main.tex  thamkhao.bib  (và hai ảnh .png)
+```
+
+- Mọi tệp của bản dịch nằm trong `translation/`. Không sửa `chapters/`, `config/`, `frontmatter/`, `thamkhao.bib`.
+- Trước khi viết, hãy yêu cầu tôi dán `main.tex` và các tệp đang có trong `translation/` và `config/`. Nếu `translation/` đã có nội dung, nói rõ tệp nào sẽ bị thay.
+- Bố cục hai cột của bài gốc khác báo cáo, nên bản dịch là **tài liệu biên dịch riêng**: `translation/ban_dich_main.tex`, gọi `translation/sections/…`, `translation/appendix/…`, `translation/tables/…`, `translation/references.tex`. Đường dẫn trong `\input` và `\includegraphics` tính từ gốc dự án.
+- Trên Overleaf tôi sẽ đặt tệp đó làm Main document, tải PDF về, đưa lên thành `translation/ban_dich.pdf`, rồi đổi Main document lại `main.tex`.
+- Đưa cho tôi đoạn mã ngắn để chèn bản dịch vào `main.tex` của báo cáo (một PDF duy nhất): dùng `pdfpages`, `\includepdf[pages=-, addtotoc={…}, pagecommand={\thispagestyle{plain}}]{translation/ban_dich.pdf}`, có mục trong mục lục. Số trang khi chèn là số của báo cáo, nên bản dịch không được in số trang chồng lên; chỉ rõ công tắc tắt số trang trong `ban_dich_main.tex`.
 - Bài dài: làm lần lượt theo trang 1–9, 10–16, 17–27. Xuất **đầy đủ** nội dung tệp, không viết "tương tự", "phần còn lại giữ nguyên" hay dấu ba chấm thay cho văn bản.
 - Nếu tạo được tệp, đóng gói thành zip.
 - Cuối cùng, đối chiếu từng trang với bản gốc và báo cáo: số công thức, bảng, hình đã đủ chưa; trang nào lệch vị trí; chỗ nghi sai trong bản gốc; đã biên dịch thử được chưa (nếu chưa thì nói rõ).
