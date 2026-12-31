@@ -95,7 +95,7 @@ Tài liệu tham khảo mới (đã mở trang IJCAI): Lu Sun, Jun Sakuma. Learn
 
 Câu cho mục 4.1.2: "VIBMask [số mới] là phương pháp lựa chọn đặc trưng theo từng mẫu dựa trên nút thắt thông tin biến phân, dùng nhiều bộ chọn để tạo mặt nạ. Nhóm huấn luyện VIBMask và Hide&Seek trên cùng dữ liệu. Trong cùng đợt chạy, Hide&Seek đạt F1 97,0% còn VIBMask đạt 83,4%, thấp hơn 13,6 điểm phần trăm (Hình 6b)."
 
-Câu về cấu hình (chỉ thêm khi log xác nhận hai số đến từ `utils/compare_vibmask.py`): "VIBMask dùng cấu hình gốc của tác giả, chưa được điều chỉnh cho dữ liệu này, nên đây chỉ là phép thử thăm dò."
+Câu về cấu hình và chú thích Hình 6: xem L8.
 
 ### L6. Bảng thuật ngữ (cho J12), xếp theo quy ước "tiếng Anh (tiếng Việt)"
 
@@ -113,6 +113,26 @@ Câu về cấu hình (chỉ thêm khi log xác nhận hai số đến từ `uti
 5. Chữ trong bảng, hình bằng tiếng Việt (trừ Hình 5, nhóm giữ); thuật ngữ tiếng Anh có tiếng Việt trong ngoặc.
 6. Tài liệu tham khảo: mục nào cũng được trích dẫn, đánh số liên tục sau khi thêm VIBMask.
 7. Số liệu trong Tóm tắt, Chương VI khớp với bảng.
+
+Codex:
+
+### L8. Hình 6: đã kiểm log (thay cho J2, I1 và câu cấu hình ở L5)
+
+Hình 6b, nguồn `results/archives/hs_earlier_phase.zip`, thư mục `results_vibmask_validation_01` (config.json, metrics.jsonl). Trung bình 3 seed (0, 1, 2), ρ = 0, tập xác thực, 10.000 mẫu huấn luyện và 10.000 mẫu xác thực, Hide&Seek λ = 0,3 và 500 vòng.
+
+| Bộ | Hide&Seek F1 (%) | VIBMask F1 (%) |
+|---|---|---|
+| Syn4 | 97,19 | 93,00 |
+| Syn5 | 97,00 | 83,40 |
+| Syn6 | 94,02 | 85,55 |
+
+Chú thích Hình 6b: "So sánh thăm dò trên Syn5, ρ = 0; F1 trung bình của 3 seed trên tập xác thực. Hide&Seek dùng λ = 0,3; VIBMask dùng cấu hình gốc của tác giả."
+
+Câu ở mục 4.1.2: "Cấu hình VIBMask của tác giả chưa được thiết kế cho dữ liệu này. Nhóm thử thêm nhân hai trọng số β và γ với 0,3 và 3; F1 trên Syn5 đạt 84,81% và 61,11%, vẫn thấp hơn Hide&Seek. Đây là phép thử thăm dò." KHÔNG viết "chưa dò lại", vì đã có hai lượt đổi trọng số.
+
+Nên nêu cả Syn4 và Syn6 (bảng trên), vì Syn5 là bộ có chênh lệch lớn nhất.
+
+Hình 6a: không gói kết quả nào trong `results/archives` chứa log của phép trung bình mặt nạ. Chú thích: "Thử trung bình mặt nạ trên Syn6; không còn lưu đầy đủ cấu hình của lần chạy dùng trong hình." Không lấy ρ, λ, số lần chạy từ thí nghiệm khác.
 
 Codex:
 
