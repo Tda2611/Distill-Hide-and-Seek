@@ -76,7 +76,7 @@ Tiếng Việt dài hơn tiếng Anh. Khi tràn trang, được giảm giãn dò
 ## 4. Hình và bảng
 
 - Bảng gõ lại bằng LaTeX, không chụp ảnh.
-- Hình 1: tôi đã có ảnh kiến trúc riêng. Chừa khung trống rộng hết trang, cao khoảng 7,2 cm, gọi `hinh/hinh01.png` bằng `\IfFileExists`, nếu chưa có thì hiện khung ghi "Hình 1". (`hinh01_goc_tham_khao.pdf` là bản gốc để tham khảo.)
+- Hình 1: `hinh/hinh01.png` (ảnh kiến trúc của tôi, nhãn "Mạng tạo mặt nạ", "Mạng dự đoán"), rộng hết trang. Không vẽ lại. (`hinh01_goc_tham_khao.pdf` là bản gốc để tham khảo.) Trong chú thích, gọi Hide là mạng tạo mặt nạ và Seek là mạng dự đoán cho khớp hình.
 - Hình 2–5, 8, 9, 11, 12: `hinh02.pdf` … `hinh12.pdf` tương ứng.
 - Hình 6: (a) là bảng gõ bằng LaTeX, (b) là `hinh06b.pdf`.
 - Hình 7: `hinh07a.pdf`, `hinh07b.pdf`, `hinh07c.pdf`, hai hình trên, một hình dưới.
