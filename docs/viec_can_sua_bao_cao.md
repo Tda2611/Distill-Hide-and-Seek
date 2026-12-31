@@ -32,7 +32,7 @@ Số trang là số in ở chân trang. Đã đọc đủ 64 trang. Các mục A
 2. Mục 4.4.3, Bảng IV.6, Bảng IV.8 và RQ4 dùng λ, còn nơi khác dùng λmax. Đổi thành λmax.
 3. Trang 49: "seed 200–209" đổi thành "giá trị khởi tạo 200–209". Thống nhất "entropy chéo" (bảng thuật ngữ) và "entropi chéo" (thân bài).
 4. Trang 50, "Với tương quan đều, X11 quyết định nhánh sinh nhãn": X11 quyết định nhánh ở mọi cấu trúc. Sửa: "Trong đợt tương quan đều, trên Syn6, tỷ lệ chọn X11 tăng từ 42,24% lên 94,50%…"
-5. Hình 12: "Độ chính xác chọn đặc trưng X11" đổi thành "Tỷ lệ chọn đặc trưng chuyển mạch X11" (chú thích và danh sách hình).
+5. Hình 12: "Độ chính xác chọn đặc trưng X11" đổi thành "Tỷ lệ chọn đặc trưng chuyển mạch X11" (chú thích và danh sách hình). Ảnh đã vẽ lại: lấy `figures/bc_switch_accuracy.png` mới để thay ảnh cũ.
 6. Trang 50, "Các đợt chạy bổ sung": đợt xác nhận thêm "λmax = 0,3, giá trị khởi tạo 100–109" (`results/runs/syn_confirm_rho09/config.json`).
 7. Mục 4.4.4: thân bài chưa nhắc Bảng IV.7. Thêm "Bảng IV.7 trình bày kết quả trên nhóm tương quan cao." Bỏ câu "Làm tròn đến một chữ số thập phân, hai mức này lần lượt là 56,7% và 61,1%…", viết gọn: "F1 đạt 56,65% và 61,08%, cao hơn bản chưng cất ở λmax = 0,3 (32,86% và 52,39%)."
 8. Trang 52: "F1 bằng 81,85" thêm "%". Đoạn "Nguồn số liệu: … Hình 11 và Hình 12" đang nằm cuối mục 4.4.6, chuyển xuống chú thích Hình 11, Hình 12.

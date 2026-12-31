@@ -47,7 +47,7 @@ def switch_box():
     ax.set_xticks([0, 1], [label for _, label, *_ in METHODS])
     ax.set_xlim(-.5, 1.5)
     ax.set_ylim(-3, 104)
-    ax.set_ylabel('Độ chính xác chọn đặc trưng chuyển mạch X11 (%)')
+    ax.set_ylabel('Tỷ lệ chọn đặc trưng chuyển mạch X11 (%)')
     ax.legend(handles=[Patch(color=c, label=s) for s, c in zip(SYN, SYN_COLOR)], loc='lower right')
     fig.tight_layout()
     fig.savefig(OUT / 'bc_switch_accuracy.png', dpi=200)
